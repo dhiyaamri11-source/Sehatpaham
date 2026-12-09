@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { tautan } from '../lib/tautan';
+---
+<BaseLayout judul="Halaman tidak ditemukan">
+  <section class="wadah" style="padding-block: var(--s-7)">
+    <h1>Halaman tidak ditemukan</h1>
+    <p>Alamat yang kamu buka tidak tersedia. Mungkin tautannya sudah berubah.</p>
+    <a class="tombol" href={tautan('/')}>Kembali ke beranda</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+# SehatPaham (prototipe MVP)
+
+Platform belajar kesehatan berbasis dokumen resmi Indonesia. **Bukan alat diagnosis.**
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev        # server pengembangan di http://localhost:4321
+npm run verify     # cek tipe + tes unit + build produksi
+npm run preview    # menyajikan hasil build dari dist/
+```
+
+Build untuk GitHub Pages (situs proyek):
+
+```bash
+SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
+```
+
+## Struktur singkat
+
+- `src/content/topik/` — satu berkas YAML per topik (lihat `CONTENT_GUIDE.md`, dibuat di Tahap 1)
+- `sumber/` — PDF dokumen resmi + `INDEKS.md` (tidak ikut ke situs)
+- `src/config/situs.ts` — nama situs & teks antarmuka (bukan konten medis)
+- `src/styles/tokens.css` — warna, tipografi, spasi (kontras diuji otomatis)
+
+## Status tahap
+
+- [x] Tahap 0 — Fondasi
+- [ ] Tahap 1 — Skema konten, sumber, 3 entri draf-AI, CONTENT_GUIDE.md
+- [ ] Tahap 2 — Halaman inti
+- [ ] Tahap 3 — Kartu interaktif & toggle nakes
+- [ ] Tahap 4 — Kuis, progres, lencana
+- [ ] Tahap 5 — Kartu cetak & modul guru
+- [ ] Tahap 6 — PWA offline
+- [ ] Tahap 7 — Penyelesaian & deploy

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { situs } from '../config/situs';
+import { tautan } from '../lib/tautan';
+
+const pilar = [
+  { judul: 'Mitos vs Fakta', isi: 'Balik kartu untuk melihat penjelasan, tips praktis, dan kapan perlu ke fasilitas kesehatan.' },
+  { judul: 'Belajar sambil bermain', isi: 'Kuis singkat per topik, progres, dan lencana. Tanpa akun, tersimpan di perangkatmu.' },
+  { judul: 'Satu sumber, dua pembaca', isi: 'Versi masyarakat dan versi tenaga kesehatan diambil dari entri yang sama, jadi pesannya selalu selaras.' },
+  { judul: 'Tetap jalan tanpa sinyal', isi: 'Bisa dibuka offline, dicetak sebagai kartu permainan, dan dipakai guru di kelas.' },
+];
+---
+<BaseLayout>
+  <section class="pahlawan">
+    <div class="wadah">
+      <p class="label">Belajar kesehatan · berbasis dokumen resmi</p>
+      <h1>{situs.slogan}</h1>
+      <p class="pengantar">
+        Informasi kesehatan di media sosial sering terpotong-potong. Di sini kamu bisa mengecek klaim yang
+        beredar, memahami alasannya, dan tahu kapan sebaiknya ke fasilitas kesehatan.
+      </p>
+      <div class="aksi">
+        <a class="tombol" href={tautan('/topik/')}>Mulai belajar</a>
+        <a class="tombol tombol--garis" href={tautan('/tentang/')}>Bagaimana konten dibuat?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wadah-lebar" aria-labelledby="judul-pilar">
+    <h2 id="judul-pilar" class="sr-only">Yang bisa kamu lakukan</h2>
+    <ul class="pilar">
+      {pilar.map((p) => (
+        <li class="kartu-dasar">
+          <h3>{p.judul}</h3>
+          <p class="teks-lemah">{p.isi}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .pahlawan {
+    background: linear-gradient(180deg, var(--warna-utama-lembut), var(--warna-latar));
+    padding-block: var(--s-7) var(--s-6);
+  }
+  .label {
+    display: inline-block; font-size: var(--ukuran-kecil); font-weight: 600;
+    color: var(--warna-aksen); background: var(--warna-aksen-lembut);
+    padding: var(--s-1) var(--s-3); border-radius: 999px;
+  }
+  .pengantar { font-size: 1.2rem; color: var(--warna-teks-lemah); max-width: 38rem; }
+  .aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .pilar {
+    list-style: none; padding: 0; margin: var(--s-5) auto 0;
+    display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .pilar li + li { margin: 0; }
+  .pilar p { margin: 0; }
+</style>

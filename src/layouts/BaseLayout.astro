@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { situs } from '../config/situs';
+import { tautan } from '../lib/tautan';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+}
+const { judul, deskripsi = situs.deskripsi } = Astro.props;
+const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — ${situs.slogan}`;
+---
+<!doctype html>
+<html lang={situs.bahasa}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    <meta name="theme-color" content="#0b6b63" />
+    <link rel="icon" href={tautan('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="lompat-konten" href="#konten">Lompat ke konten</a>
+    <Header />
+    <main id="konten" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

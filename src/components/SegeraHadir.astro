@@ -1,0 +1,14 @@
+---
+interface Props { judul: string; tahap: number; keterangan: string }
+const { judul, tahap, keterangan } = Astro.props;
+---
+<section class="wadah segera">
+  <h1>{judul}</h1>
+  <div class="kartu-dasar">
+    <p class="teks-lemah">Bagian ini sedang dibangun (Tahap {tahap}).</p>
+    <p>{keterangan}</p>
+  </div>
+</section>
+<style>
+  .segera { padding-block: var(--s-6); }
+</style>

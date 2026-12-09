@@ -1,0 +1,28 @@
+{
+  "name": "sehatpaham",
+  "version": "1.0.0",
+  "description": "SehatPaham: platform belajar kesehatan (prototipe MVP)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "verify": "npm run check && npm run test && npm run build"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

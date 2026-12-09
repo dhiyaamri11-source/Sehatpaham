@@ -1,0 +1,53 @@
+---
+import { situs } from '../config/situs';
+import { tautan } from '../lib/tautan';
+const sekarang = Astro.url.pathname;
+function aktif(href: string) {
+  const h = tautan(href);
+  return href === '/' ? sekarang === h : sekarang.startsWith(h);
+}
+---
+<header class="kepala">
+  <div class="wadah-lebar kepala__isi">
+    <a class="logo" href={tautan('/')}>
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="var(--warna-utama)"/><path d="M16 23s-7-4.3-7-9.2A3.9 3.9 0 0 1 16 11.6a3.9 3.9 0 0 1 7 2.2C23 18.7 16 23 16 23z" fill="#fff"/></svg>
+      <span>{situs.nama}</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <ul class="nav">
+        {situs.navigasi.map((n) => (
+          <li><a href={tautan(n.href)} aria-current={aktif(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .kepala { background: var(--warna-permukaan); border-bottom: 1px solid var(--warna-garis); }
+  .kepala__isi {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--s-2) var(--s-5); padding-block: var(--s-3);
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-weight: 800; font-size: 1.2rem; color: var(--warna-teks); text-decoration: none;
+  }
+  nav { min-width: 0; max-width: 100%; }
+  .nav {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--s-1);
+  }
+  .nav li + li { margin: 0; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3);
+    border-radius: 999px; text-decoration: none; color: var(--warna-teks); white-space: nowrap;
+    font-size: 1rem; font-weight: 500;
+  }
+  .nav a:hover { background: var(--warna-permukaan-2); }
+  .nav a[aria-current='page'] { background: var(--warna-utama-lembut); color: var(--warna-utama-gelap); font-weight: 700; }
+  @media (max-width: 40rem) {
+    .kepala__isi { flex-direction: column; align-items: stretch; }
+    .nav { margin-inline: calc(var(--s-3) * -1); }
+  }
+</style>

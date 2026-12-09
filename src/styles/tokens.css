@@ -1,0 +1,60 @@
+/* Token desain. Pasangan teks/latar diuji otomatis (tests/unit/kontras.test.ts) minimal WCAG AA 4.5:1. */
+:root {
+  /* Netral */
+  --warna-latar: #fbfaf7;
+  --warna-permukaan: #ffffff;
+  --warna-permukaan-2: #f1f5f4;
+  --warna-teks: #1c2a2a;
+  --warna-teks-lemah: #4a5a59;
+  --warna-garis: #d5dedc;
+
+  /* Merek: teal tenang (kredibel) + koral hangat (ramah) */
+  --warna-utama: #0b6b63;
+  --warna-utama-gelap: #08514b;
+  --warna-utama-lembut: #e3f2ef;
+  --warna-aksen: #b9461c;
+  --warna-aksen-lembut: #fdece4;
+
+  /* Status klaim — selalu dipasangkan dengan ikon + teks, tidak pernah warna saja */
+  --warna-mitos: #b42318;
+  --warna-mitos-lembut: #fdecea;
+  --warna-fakta: #1d7135;
+  --warna-fakta-lembut: #e7f5ec;
+  --warna-sebagian: #8a5a00;
+  --warna-sebagian-lembut: #fdf3dc;
+
+  /* Peringatan / tanda bahaya */
+  --warna-bahaya: #a3121b;
+  --warna-bahaya-lembut: #fff0f0;
+  --warna-info-lembut: #eef4fb;
+
+  /* Tipografi: font sistem (tanpa unduhan) */
+  --font-dasar: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+  --ukuran-dasar: 1.125rem;       /* 18px */
+  --ukuran-kecil: 0.95rem;
+  --ukuran-h1: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --ukuran-h2: clamp(1.35rem, 1.15rem + 1vw, 1.75rem);
+  --ukuran-h3: 1.2rem;
+  --tinggi-baris: 1.6;
+
+  /* Spasi & bentuk */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --radius: 0.875rem;
+  --radius-kecil: 0.5rem;
+  --bayangan: 0 1px 2px rgb(16 40 38 / 0.06), 0 4px 14px rgb(16 40 38 / 0.07);
+  --lebar-konten: 46rem;
+  --lebar-lebar: 72rem;
+
+  --fokus: 3px solid #1a56db;
+  --durasi: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --durasi: 0ms; }
+}

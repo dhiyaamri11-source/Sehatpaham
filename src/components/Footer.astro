@@ -1,0 +1,22 @@
+---
+import { situs } from '../config/situs';
+import { tautan } from '../lib/tautan';
+import Disclaimer from './Disclaimer.astro';
+---
+<footer class="kaki">
+  <div class="wadah-lebar">
+    <Disclaimer />
+    <div class="kaki__baris">
+      <p class="teks-lemah teks-kecil">
+        {situs.nama} — prototipe gagasan kreatif. Konten bersumber dokumen resmi dan ditinjau tenaga kesehatan.
+      </p>
+      <a class="teks-kecil" href={tautan('/tentang/')}>Metode &amp; sumber</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .kaki { margin-top: var(--s-7); padding-block: var(--s-5) var(--s-6); border-top: 1px solid var(--warna-garis); background: var(--warna-permukaan); }
+  .kaki__baris { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); }
+  .kaki__baris p { margin: 0; }
+</style>
