@@ -1,0 +1,23 @@
+---
+import type { StatusKonten } from '../lib/skema';
+interface Props { status: StatusKonten }
+const { status } = Astro.props;
+const pesan = {
+  'draf-AI': { judul: 'Draf AI — belum diverifikasi', isi: 'Konten ini disusun asisten AI dari dokumen resmi dan belum ditinjau tenaga kesehatan. Jangan dijadikan acuan sebelum terbit.' },
+  diverifikasi: { judul: 'Sudah diverifikasi — belum terbit', isi: 'Konten ini sudah diperiksa tenaga kesehatan dan menunggu persetujuan terbit.' },
+  terbit: null,
+}[status];
+---
+{pesan && (
+  <div class:list={['banner-status', `banner-status--${status}`]} role="note">
+    <strong>{pesan.judul}.</strong> {pesan.isi}
+  </div>
+)}
+<style>
+  .banner-status {
+    border-left: 6px solid var(--warna-sebagian); background: var(--warna-sebagian-lembut);
+    padding: var(--s-3) var(--s-4); border-radius: var(--radius-kecil); font-size: var(--ukuran-kecil);
+    margin-bottom: var(--s-5);
+  }
+  .banner-status--diverifikasi { border-left-color: var(--warna-utama); background: var(--warna-utama-lembut); }
+</style>

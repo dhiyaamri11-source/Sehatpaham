@@ -1,7 +1,82 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SegeraHadir from '../../components/SegeraHadir.astro';
+import { situs } from '../../config/situs';
+import { JENIS_SUMBER } from '../../lib/skema';
+import { sumberDipakai } from '../../lib/konten';
+import { tanggalIndonesia } from '../../lib/tanggal';
+
+const sumber = (await sumberDipakai()).sort((a, b) => JENIS_SUMBER[a.jenis].hierarki - JENIS_SUMBER[b.jenis].hierarki);
+const hierarki = Object.values(JENIS_SUMBER)
+  .reduce<{ hierarki: number; label: string[] }[]>((acc, j) => {
+    const ada = acc.find((x) => x.hierarki === j.hierarki);
+    if (ada) ada.label.push(j.label); else acc.push({ hierarki: j.hierarki, label: [j.label] });
+    return acc;
+  }, [])
+  .sort((a, b) => a.hierarki - b.hierarki);
 ---
-<BaseLayout judul="Tentang & Metode">
-  <SegeraHadir judul="Tentang & Metode" tahap={2} keterangan="Cara konten disusun, sumber yang dipakai, dan proses verifikasi." />
+<BaseLayout judul="Tentang & Metode" deskripsi={`Cara konten ${situs.nama} disusun, sumber yang dipakai, dan proses verifikasi.`}>
+  <article class="wadah halaman">
+    <h1>Tentang &amp; Metode</h1>
+    <p class="pengantar">
+      {situs.nama} adalah platform belajar kesehatan. Tujuannya membantu masyarakat dan tenaga kesehatan
+      berbicara dengan bahasa yang sama, berdasarkan dokumen resmi yang sama.
+    </p>
+
+    <section aria-labelledby="judul-bukan">
+      <h2 id="judul-bukan">Yang tidak kami lakukan</h2>
+      <ul>
+        <li>Tidak ada pemeriksa gejala atau kalkulator diagnosis.</li>
+        <li>Tidak ada anjuran dosis obat untuk masyarakat.</li>
+        <li>Tidak menggantikan pemeriksaan oleh tenaga kesehatan.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="judul-sumber">
+      <h2 id="judul-sumber">Dari mana kontennya?</h2>
+      <p>Hanya dokumen resmi yang berlaku di Indonesia. Bila dua sumber berbeda, keduanya ditampilkan dan yang diutamakan adalah dokumen yang lebih baru dan lebih tinggi kedudukannya:</p>
+      <ol class="hierarki">
+        {hierarki.map((h) => <li>{h.label.join(' · ')}</li>)}
+      </ol>
+      <p>Blog, berita, ensiklopedia daring, dan ringkasan buatan AI <strong>tidak</strong> dipakai sebagai sumber.</p>
+    </section>
+
+    <section aria-labelledby="judul-alur">
+      <h2 id="judul-alur">Bagaimana konten diverifikasi?</h2>
+      <ol class="alur">
+        <li><strong>Draf AI.</strong> Asisten AI membaca dokumen resmi dan menyusun draf. Setiap kalimat medis wajib menunjuk kutipan beserta halamannya. Hal yang tidak dapat dipastikan ditandai untuk dicek manual.</li>
+        <li><strong>Diverifikasi.</strong> Tenaga kesehatan mencocokkan setiap kutipan dengan dokumen asli dan memastikan dokumen masih berlaku.</li>
+        <li><strong>Terbit.</strong> Hanya konten berstatus terbit yang tampil untuk publik. Setiap konten mencantumkan nama peninjau dan tanggal tinjau, serta ditinjau ulang secara berkala.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="judul-lapisan">
+      <h2 id="judul-lapisan">Satu sumber, dua pembaca</h2>
+      <p>Setiap topik punya versi untuk masyarakat (bahasa sederhana) dan versi untuk tenaga kesehatan (ringkasan klinis, rujukan regulasi, dan poin yang perlu disampaikan ke pasien). Keduanya berasal dari entri yang sama sehingga pesannya tidak saling bertentangan.</p>
+    </section>
+
+    <section aria-labelledby="judul-daftar">
+      <h2 id="judul-daftar">Dokumen yang dirujuk</h2>
+      {sumber.length === 0 && <p class="teks-lemah">Daftar dokumen akan tampil bersama topik pertama yang terbit.</p>}
+      <ul class="daftar-sumber">
+        {sumber.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener">{s.judul}</a> — {s.nomor}, {s.instansi}, {s.tahun}.
+            <span class="teks-kecil teks-lemah"> {JENIS_SUMBER[s.jenis].label}. Diunduh {tanggalIndonesia(s.tanggalUnduh)}.</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="judul-lapor">
+      <h2 id="judul-lapor">Menemukan kesalahan?</h2>
+      <p>Sampaikan judul topik, kalimat yang keliru, dan dokumen rujukan yang menurut Anda benar kepada tim penyusun. Setiap laporan akan dicek terhadap dokumen resmi.</p>
+    </section>
+  </article>
 </BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-6); }
+  .pengantar { font-size: 1.15rem; color: var(--warna-teks-lemah); }
+  section { margin-top: var(--s-6); }
+  .alur li { margin-bottom: var(--s-3); }
+  .daftar-sumber li { margin-bottom: var(--s-2); }
+</style>

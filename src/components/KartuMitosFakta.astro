@@ -1,0 +1,53 @@
+---
+// Kartu mitos/fakta. Sisi depan: klaim yang beredar. Sisi belakang: status + penjelasan lapisan masyarakat.
+// Interaksi membalik (tap/swipe/keyboard) ditambahkan pada Tahap 3; tanpa JS kedua sisi tampil berurutan.
+import type { Klaim } from '../lib/skema';
+import LabelStatus from './LabelStatus.astro';
+import TeksBerujukan from './TeksBerujukan.astro';
+interface Props { klaim: Klaim; nomor: Map<string, number>; urutan: number; total: number }
+const { klaim, nomor, urutan, total } = Astro.props;
+const m = klaim.masyarakat;
+---
+<article class="kartu" id={`kartu-${klaim.id}`} data-kartu={klaim.id} aria-labelledby={`klaim-${klaim.id}`}>
+  <div class="kartu__depan">
+    <p class="kartu__nomor">Kartu {urutan} dari {total} · Klaim yang beredar</p>
+    <h3 id={`klaim-${klaim.id}`} class="kartu__klaim">“{klaim.pernyataan}”</h3>
+    <p class="kartu__tanya">Mitos atau fakta?</p>
+  </div>
+  <div class="kartu__belakang">
+    <LabelStatus status={klaim.status} besar />
+    <div class="kartu__bagian">
+      {m.penjelasan.map((p) => <TeksBerujukan p={p} nomor={nomor} />)}
+    </div>
+    {m.tips.length > 0 && (
+      <div class="kartu__bagian kartu__tips">
+        <h4>Tips praktis</h4>
+        <ul>{m.tips.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+      </div>
+    )}
+    {m.kapanKeFaskes.length > 0 && (
+      <div class="kartu__bagian kartu__faskes">
+        <h4>Kapan harus ke faskes?</h4>
+        <ul>{m.kapanKeFaskes.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .kartu {
+    background: var(--warna-permukaan); border: 1px solid var(--warna-garis);
+    border-radius: var(--radius); box-shadow: var(--bayangan); overflow: hidden;
+  }
+  .kartu__depan { padding: var(--s-5); background: linear-gradient(135deg, var(--warna-utama-lembut), var(--warna-permukaan)); }
+  .kartu__nomor { font-size: 0.85rem; font-weight: 600; color: var(--warna-teks-lemah); margin-bottom: var(--s-2); }
+  .kartu__klaim { font-size: 1.3rem; margin: 0 0 var(--s-3); }
+  .kartu__tanya { margin: 0; font-weight: 700; color: var(--warna-utama-gelap); }
+  .kartu__belakang { padding: var(--s-5); border-top: 1px dashed var(--warna-garis); }
+  .kartu__bagian { margin-top: var(--s-4); }
+  .kartu__bagian :global(p:last-child), .kartu__bagian ul { margin-bottom: 0; }
+  h4 { font-size: 1rem; margin: 0 0 var(--s-2); }
+  .kartu__tips { background: var(--warna-permukaan-2); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4); }
+  .kartu__faskes { background: var(--warna-bahaya-lembut); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4); }
+  .kartu__faskes h4 { color: var(--warna-bahaya); }
+</style>

@@ -71,6 +71,7 @@ Semua konten berupa berkas YAML di `src/content/`.
 - id: kmk-xxxx-2024                # huruf kecil, angka, tanda hubung
   jenis: kmk-pnpk                  # lihat tabel hierarki
   judul: Keputusan Menteri Kesehatan tentang …
+  singkatan: KMK xxxx/2024           # nama pendek di daftar rujukan (maks. 40 karakter)
   nomor: HK.01.07/MENKES/xxxx/2024 # persis seperti di dokumen
   tahun: 2024
   instansi: Kementerian Kesehatan Republik Indonesia

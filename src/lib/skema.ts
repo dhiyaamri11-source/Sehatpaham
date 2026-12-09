@@ -26,6 +26,8 @@ export const skemaSumber = z.object({
   id: idLokal,
   jenis: z.enum(Object.keys(JENIS_SUMBER) as [JenisSumber, ...JenisSumber[]]),
   judul: teksWajib,
+  /** Nama pendek untuk penanda rujukan, mis. "Permenkes 28/2021" atau "Buku KIA 2024". */
+  singkatan: teksWajib.max(40),
   /** Nomor regulasi persis seperti di dokumen, atau penanda TIDAK DITEMUKAN. */
   nomor: teksWajib,
   tahun: z.union([z.number().int().min(1945).max(2100), teksWajib]),

@@ -1,0 +1,49 @@
+---
+import type { RujukanBernomor } from '../lib/rujukan';
+import { JENIS_SUMBER } from '../lib/skema';
+interface Props { daftar: RujukanBernomor[] }
+const { daftar } = Astro.props;
+const dokumen = [...new Map(daftar.map((r) => [r.sumber.id, r.sumber])).values()];
+const lokasi = (h: string, pdf: number | null) =>
+  /^halaman web$/i.test(h) ? 'halaman web' : `hlm. ${h}${pdf !== null && String(pdf) !== h ? ` (lembar PDF ${pdf})` : ''}`;
+---
+<section class="rujukan" aria-labelledby="judul-rujukan">
+  <h2 id="judul-rujukan">Rujukan</h2>
+  <p class="teks-kecil teks-lemah">Angka kecil di teks menaut ke kutipan di bawah. Kutipan disalin persis dari dokumen aslinya.</p>
+  <ol class="rujukan__kutipan">
+    {daftar.map((r) => (
+      <li id={`rujukan-${r.nomor}`} tabindex="-1">
+        <p class="rujukan__lokasi"><strong>{r.sumber.singkatan}</strong> · {r.kutipan.bagian} · {lokasi(r.kutipan.halaman, r.kutipan.halamanPdf)}</p>
+        <blockquote>“{r.kutipan.kutipan}”</blockquote>
+      </li>
+    ))}
+  </ol>
+
+  <h3>Dokumen</h3>
+  <ul class="rujukan__dokumen">
+    {dokumen.map((s) => (
+      <li>
+        <strong>{s.singkatan}</strong>: <a href={s.url} rel="noopener">{s.judul}</a> — {s.nomor}. {s.instansi}, {s.tahun}.
+        <span class="rujukan__jenis">{JENIS_SUMBER[s.jenis].label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .rujukan { margin-block: var(--s-6); }
+  .rujukan__kutipan { padding-left: 1.8em; }
+  .rujukan__kutipan li { padding: var(--s-2) var(--s-2); border-radius: var(--radius-kecil); scroll-margin-top: var(--s-5); }
+  .rujukan__kutipan li:target, .rujukan__kutipan li:focus { background: var(--warna-utama-lembut); outline: none; }
+  .rujukan__lokasi { margin: 0; font-size: var(--ukuran-kecil); }
+  blockquote {
+    margin: var(--s-1) 0 0; padding: var(--s-1) var(--s-3); border-left: 3px solid var(--warna-utama);
+    font-size: var(--ukuran-kecil); font-style: italic; color: var(--warna-teks-lemah);
+  }
+  h3 { margin-top: var(--s-5); font-size: 1.05rem; }
+  .rujukan__dokumen { font-size: var(--ukuran-kecil); padding-left: 1.2em; }
+  .rujukan__dokumen li { margin-bottom: var(--s-2); }
+  .rujukan__jenis {
+    display: inline-block; font-size: 0.78rem; font-weight: 600;
+    background: var(--warna-permukaan-2); color: var(--warna-teks-lemah); padding: 0 0.5em; border-radius: 999px;
+  }
+</style>

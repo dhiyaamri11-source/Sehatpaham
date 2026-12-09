@@ -47,3 +47,14 @@ export async function sumberMap() {
   await pastikanValid();
   return petaSumber();
 }
+
+/** Dokumen sumber yang dirujuk oleh konten yang sedang tampil (sesuai mode publik/pratinjau). */
+export async function sumberDipakai() {
+  const peta = await sumberMap();
+  const umum = await infoUmum('tanda-bahaya');
+  const id = new Set<string>([
+    ...(await semuaTopik()).flatMap((t) => t.data.kutipan.map((k) => k.dokumen)),
+    ...(umum ? umum.data.kutipan.map((k) => k.dokumen) : []),
+  ]);
+  return [...id].map((x) => peta.get(x)!).filter(Boolean);
+}

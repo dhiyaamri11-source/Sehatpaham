@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BannerStatus from '../../components/BannerStatus.astro';
+import TeksBerujukan from '../../components/TeksBerujukan.astro';
+import DaftarRujukan from '../../components/DaftarRujukan.astro';
+import InfoPeninjau from '../../components/InfoPeninjau.astro';
+import { infoUmum, sumberMap } from '../../lib/konten';
+import { nomoriRujukan } from '../../lib/rujukan';
+
+const entri = await infoUmum('tanda-bahaya');
+const sumber = await sumberMap();
+const u = entri?.data;
+const rujukan = u
+  ? nomoriRujukan(
+      [...u.nomorDarurat.flatMap((n) => n.dasar), ...u.kelompok.flatMap((k) => [...(k.pengantar?.dasar ?? []), ...k.butir.flatMap((b) => b.dasar)])],
+      u.kutipan,
+      sumber,
+    )
+  : null;
+---
+<BaseLayout judul="Tanda Bahaya" deskripsi="Kapan harus segera ke fasilitas kesehatan, dan nomor darurat.">
+  <div class="wadah halaman">
+    {u && rujukan ? (
+      <>
+        <BannerStatus status={u.status} />
+        <h1>{u.judul}</h1>
+        <p class="pengantar">Halaman ini bukan alat diagnosis. Bila ragu, jangan menunggu — hubungi fasilitas pelayanan kesehatan terdekat.</p>
+
+        {u.nomorDarurat.length > 0 && (
+          <section aria-labelledby="judul-darurat" class="darurat">
+            <h2 id="judul-darurat">Nomor darurat</h2>
+            <ul>
+              {u.nomorDarurat.map((n) => (
+                <li>
+                  <a class="nomor" href={`tel:${n.nomor}`}>{n.nomor}</a>
+                  <span class="layanan">{n.layanan}<sup class="sup-rujukan">{n.dasar.map((d, i) => <>{i > 0 && ','}<a href={`#rujukan-${rujukan.nomor.get(d)}`} aria-label={`Rujukan ${rujukan.nomor.get(d)}`}>{rujukan.nomor.get(d)}</a></>)}</sup></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {u.kelompok.map((k, i) => (
+          <section class="kelompok" aria-labelledby={`kelompok-${i}`}>
+            <h2 id={`kelompok-${i}`}>{k.judul}</h2>
+            {k.pengantar && <TeksBerujukan p={k.pengantar} nomor={rujukan.nomor} />}
+            <ul>{k.butir.map((b) => <TeksBerujukan p={b} nomor={rujukan.nomor} tag="li" />)}</ul>
+          </section>
+        ))}
+
+        <DaftarRujukan daftar={rujukan.daftar} />
+        <InfoPeninjau status={u.status} disusun={u.disusun} peninjauan={u.peninjauan} />
+      </>
+    ) : (
+      <>
+        <h1>Tanda Bahaya</h1>
+        <div class="kartu-dasar">
+          <p>Daftar tanda bahaya sedang diverifikasi oleh tenaga kesehatan.</p>
+          <p><strong>Bila Anda khawatir dengan kondisi kesehatan diri atau keluarga, segera datang ke fasilitas pelayanan kesehatan terdekat.</strong></p>
+        </div>
+      </>
+    )}
+  </div>
+</BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-5) var(--s-6); }
+  .pengantar { font-size: 1.1rem; }
+  .darurat { background: var(--warna-bahaya-lembut); border: 2px solid var(--warna-bahaya); border-radius: var(--radius); padding: var(--s-5); margin-block: var(--s-5); }
+  .darurat h2 { color: var(--warna-bahaya); }
+  .darurat ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  .darurat li { display: flex; align-items: center; gap: var(--s-3); margin: 0; }
+  .nomor {
+    font-size: 2rem; font-weight: 800; color: #fff; background: var(--warna-bahaya);
+    min-width: 5.5rem; min-height: 48px; text-align: center; border-radius: var(--radius-kecil); padding: var(--s-1) var(--s-3); text-decoration: none;
+  }
+  .nomor:hover { color: #fff; background: #7f0e15; }
+  .layanan { font-weight: 700; font-size: 1.15rem; }
+  .kelompok { margin-block: var(--s-5); }
+  .kelompok li { font-weight: 600; }
+</style>

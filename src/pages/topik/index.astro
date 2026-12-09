@@ -1,30 +1,57 @@
 ---
-// Tahap 1: daftar sederhana untuk memastikan konten tervalidasi & tersaring saat build.
-// Tampilan lengkap (kartu, filter kategori) dibangun pada Tahap 2.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { semuaTopik, MODE_PRATINJAU } from '../../lib/konten';
+import KartuTopik from '../../components/KartuTopik.astro';
+import { semuaTopik } from '../../lib/konten';
 import { KATEGORI } from '../../lib/skema';
 
 const topik = await semuaTopik();
+// Kelompokkan per kategori; navigasi kategori berupa tautan jangkar (tanpa JavaScript).
+const kelompok = (Object.keys(KATEGORI) as (keyof typeof KATEGORI)[])
+  .map((k) => ({ kunci: k, label: KATEGORI[k], isi: topik.filter((t) => t.data.kategori === k) }))
+  .filter((g) => g.isi.length > 0);
 ---
-<BaseLayout judul="Topik">
-  <section class="wadah" style="padding-block: var(--s-6)">
+<BaseLayout judul="Topik" deskripsi="Daftar topik kesehatan: mitos vs fakta berbasis dokumen resmi.">
+  <div class="wadah-lebar halaman">
     <h1>Topik</h1>
-    {MODE_PRATINJAU && (
-      <p class="teks-kecil teks-lemah">Mode pratinjau: menampilkan semua status, termasuk draf.</p>
-    )}
+    <p class="pengantar">Pilih topik, balik kartunya, lalu uji pemahamanmu dengan kuis singkat.</p>
+
     {topik.length === 0 ? (
       <div class="kartu-dasar">
         <p>Belum ada topik yang terbit. Konten sedang disusun dan diverifikasi oleh tenaga kesehatan.</p>
       </div>
     ) : (
-      <ul>
-        {topik.map((t) => (
-          <li data-topik={t.id}>
-            <strong>{t.data.judul}</strong> — {KATEGORI[t.data.kategori]} · status: {t.data.status} · {t.data.klaim.length} kartu
-          </li>
+      <>
+        <nav aria-label="Kategori topik" class="kategori">
+          <ul>
+            {kelompok.map((g) => (
+              <li><a href={`#kategori-${g.kunci}`}>{g.label} <span class="jumlah">{g.isi.length}</span></a></li>
+            ))}
+          </ul>
+        </nav>
+        {kelompok.map((g) => (
+          <section aria-labelledby={`kategori-${g.kunci}`} class="kelompok">
+            <h2 id={`kategori-${g.kunci}`} tabindex="-1">{g.label}</h2>
+            <div class="kisi">
+              {g.isi.map((t) => <KartuTopik id={t.id} t={t.data} />)}
+            </div>
+          </section>
         ))}
-      </ul>
+      </>
     )}
-  </section>
+  </div>
 </BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-6); }
+  .pengantar { color: var(--warna-teks-lemah); font-size: 1.15rem; }
+  .kategori ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0 var(--s-5); }
+  .kategori li { margin: 0; }
+  .kategori a {
+    display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4);
+    border: 1.5px solid var(--warna-utama); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 1rem;
+  }
+  .kategori a:hover { background: var(--warna-utama-lembut); }
+  .jumlah { background: var(--warna-utama); color: #fff; border-radius: 999px; font-size: 0.8rem; padding: 0 0.55em; }
+  .kelompok { margin-top: var(--s-6); scroll-margin-top: var(--s-4); }
+  .kelompok h2 { scroll-margin-top: var(--s-4); }
+  .kisi { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+</style>

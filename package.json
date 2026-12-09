@@ -8,10 +8,11 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "verify": "npm run check && npm run test && npm run build",
+    "verify": "npm run check && npm run test && npm run build && node scripts/cek-publik.mjs",
     "cek-konten": "node scripts/cek-konten.mjs",
     "build:pratinjau": "PRATINJAU=1 astro build",
-    "dev:pratinjau": "PRATINJAU=1 astro dev"
+    "dev:pratinjau": "PRATINJAU=1 astro dev",
+    "test:e2e": "npm run build:pratinjau && playwright test"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.11",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",

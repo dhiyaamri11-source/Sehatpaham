@@ -1,0 +1,32 @@
+---
+import { KATEGORI, type Topik } from '../lib/skema';
+import { tautan } from '../lib/tautan';
+interface Props { id: string; t: Topik; level?: 'h2' | 'h3' }
+const { id, t, level: H = 'h3' } = Astro.props;
+const label = { 'draf-AI': 'Draf AI', diverifikasi: 'Diverifikasi', terbit: null }[t.status];
+---
+<article class="kartu-topik" data-topik={id} data-kategori={t.kategori}>
+  <p class="kartu-topik__kategori">{KATEGORI[t.kategori]}{label && <span class="kartu-topik__status">{label}</span>}</p>
+  <H class="kartu-topik__judul"><a href={tautan(`/topik/${id}/`)}>{t.judul}</a></H>
+  <p class="kartu-topik__ringkas">{t.ringkasan}</p>
+  <p class="kartu-topik__meta">{t.klaim.length} kartu · {t.kuis.length} soal kuis</p>
+</article>
+<style>
+  .kartu-topik {
+    position: relative; background: var(--warna-permukaan); border: 1px solid var(--warna-garis);
+    border-radius: var(--radius); box-shadow: var(--bayangan); padding: var(--s-5);
+    display: flex; flex-direction: column; gap: var(--s-2); transition: transform var(--durasi), box-shadow var(--durasi);
+  }
+  .kartu-topik:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgb(16 40 38 / 0.12); }
+  .kartu-topik:focus-within { outline: var(--fokus); outline-offset: 2px; }
+  .kartu-topik p { margin: 0; }
+  .kartu-topik__kategori { font-size: 0.85rem; font-weight: 700; color: var(--warna-aksen); text-transform: uppercase; letter-spacing: 0.05em; display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; }
+  .kartu-topik__status { text-transform: none; letter-spacing: 0; background: var(--warna-sebagian-lembut); color: var(--warna-sebagian); padding: 0 0.6em; border-radius: 999px; }
+  .kartu-topik__judul { font-size: 1.3rem; margin: 0; }
+  .kartu-topik__judul a { color: var(--warna-teks); text-decoration: none; }
+  /* Seluruh kartu dapat diklik lewat satu tautan (tetap satu titik fokus keyboard). */
+  .kartu-topik__judul a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  .kartu-topik__judul a:focus-visible { outline: none; }
+  .kartu-topik__ringkas { color: var(--warna-teks-lemah); }
+  .kartu-topik__meta { font-size: 0.85rem; color: var(--warna-teks-lemah); margin-top: auto !important; padding-top: var(--s-2); }
+</style>

@@ -1,0 +1,17 @@
+---
+// Satu pernyataan + penanda rujukan bernomor yang menaut ke daftar rujukan di halaman yang sama.
+import type { Pernyataan } from '../lib/skema';
+interface Props { p: Pernyataan; nomor: Map<string, number>; tag?: 'p' | 'li' | 'span' }
+const { p, nomor, tag: Tag = 'p' } = Astro.props;
+const ids = [...new Set(p.dasar)].sort((a, b) => (nomor.get(a) ?? 0) - (nomor.get(b) ?? 0));
+const penanda = /\[\s*TIDAK DITEMUKAN/i.test(p.teks);
+---
+<Tag class:list={['teks-rujukan', { 'teks-rujukan--penanda': penanda }]}>
+  {p.teks}
+  <sup class="sup-rujukan">{ids.map((id, i) => (
+    <>{i > 0 && ','}<a href={`#rujukan-${nomor.get(id)}`} aria-label={`Rujukan ${nomor.get(id)}`}>{nomor.get(id)}</a></>
+  ))}</sup>
+</Tag>
+<style>
+  .teks-rujukan--penanda { background: var(--warna-sebagian-lembut); border-radius: 4px; padding: 0 0.2em; }
+</style>

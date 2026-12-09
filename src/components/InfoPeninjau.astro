@@ -1,0 +1,31 @@
+---
+import type { StatusKonten } from '../lib/skema';
+import { tanggalIndonesia, tanggalIso } from '../lib/tanggal';
+import { perluTinjauUlang } from '../lib/validasi';
+interface Props {
+  status: StatusKonten;
+  disusun: { oleh: string; tanggal: Date };
+  peninjauan?: { ditinjauOleh: { nama: string; kredensial: string }[]; tanggalTinjau: Date; tinjauUlangBulan: number } | undefined;
+}
+const { disusun, peninjauan } = Astro.props;
+const kedaluwarsa = peninjauan ? perluTinjauUlang(peninjauan.tanggalTinjau, peninjauan.tinjauUlangBulan) : false;
+---
+<section class="peninjau kartu-dasar" aria-label="Penyusun dan peninjau">
+  <p><span class="teks-lemah">Disusun:</span> {disusun.oleh}, <time datetime={tanggalIso(disusun.tanggal)}>{tanggalIndonesia(disusun.tanggal)}</time></p>
+  {peninjauan ? (
+    <p>
+      <span class="teks-lemah">Ditinjau:</span>{' '}
+      {peninjauan.ditinjauOleh.map((o) => `${o.nama} (${o.kredensial})`).join(', ')},{' '}
+      <time datetime={tanggalIso(peninjauan.tanggalTinjau)}>{tanggalIndonesia(peninjauan.tanggalTinjau)}</time>
+      {kedaluwarsa && <strong class="peninjau__ulang"> · Perlu ditinjau ulang</strong>}
+    </p>
+  ) : (
+    <p><span class="teks-lemah">Ditinjau:</span> <strong>belum ditinjau tenaga kesehatan</strong></p>
+  )}
+</section>
+<style>
+  .peninjau { font-size: var(--ukuran-kecil); padding: var(--s-4); }
+  .peninjau p { margin: 0; }
+  .peninjau p + p { margin-top: var(--s-1); }
+  .peninjau__ulang { color: var(--warna-aksen); }
+</style>

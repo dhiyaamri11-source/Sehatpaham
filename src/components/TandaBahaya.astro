@@ -1,0 +1,29 @@
+---
+import type { Pernyataan } from '../lib/skema';
+import { tautan } from '../lib/tautan';
+import TeksBerujukan from './TeksBerujukan.astro';
+interface Props { butir: Pernyataan[]; nomor: Map<string, number>; judul?: string; tautanUmum?: boolean }
+const { butir, nomor, judul = 'Tanda bahaya: segera ke fasilitas kesehatan jika', tautanUmum = true } = Astro.props;
+---
+<section class="tanda-bahaya" aria-labelledby="judul-tanda-bahaya">
+  <h2 id="judul-tanda-bahaya">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>
+    {judul}
+  </h2>
+  <ul>
+    {butir.map((b) => <TeksBerujukan p={b} nomor={nomor} tag="li" />)}
+  </ul>
+  {tautanUmum && <p class="teks-kecil"><a href={tautan('/tanda-bahaya/')}>Lihat tanda bahaya umum &amp; nomor darurat</a></p>}
+</section>
+<style>
+  .tanda-bahaya {
+    background: var(--warna-bahaya-lembut); border: 2px solid var(--warna-bahaya);
+    border-radius: var(--radius); padding: var(--s-5); margin-block: var(--s-6);
+  }
+  h2 { display: flex; gap: var(--s-2); align-items: flex-start; color: var(--warna-bahaya); font-size: var(--ukuran-h3); }
+  h2 svg { flex: none; }
+  ul { margin-bottom: var(--s-3); }
+  li { font-weight: 600; }
+  p { margin: 0; }
+  a { color: var(--warna-bahaya); }
+</style>

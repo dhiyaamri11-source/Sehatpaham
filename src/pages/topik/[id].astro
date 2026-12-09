@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BannerStatus from '../../components/BannerStatus.astro';
+import KartuMitosFakta from '../../components/KartuMitosFakta.astro';
+import TandaBahaya from '../../components/TandaBahaya.astro';
+import DaftarRujukan from '../../components/DaftarRujukan.astro';
+import InfoPeninjau from '../../components/InfoPeninjau.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import { semuaTopik, sumberMap } from '../../lib/konten';
+import { nomoriRujukan, urutanDasarTopik } from '../../lib/rujukan';
+import { KATEGORI } from '../../lib/skema';
+import { tautan } from '../../lib/tautan';
+
+export async function getStaticPaths() {
+  const topik = await semuaTopik();
+  return topik.map((t) => ({ params: { id: t.id }, props: { entri: t } }));
+}
+
+const { entri } = Astro.props;
+const t = entri.data;
+const sumber = await sumberMap();
+const { nomor, daftar } = nomoriRujukan(urutanDasarTopik(t), t.kutipan, sumber);
+const namaDok = (id: string) => sumber.get(id)?.judul ?? id;
+---
+<BaseLayout judul={t.judul} deskripsi={t.ringkasan}>
+  <div class="wadah halaman-topik">
+    <nav aria-label="Lokasi halaman" class="remah">
+      <a href={tautan('/topik/')}>Topik</a> <span aria-hidden="true">›</span> <span aria-current="page">{t.judul}</span>
+    </nav>
+
+    <BannerStatus status={t.status} />
+
+    <header class="kepala-topik">
+      <p class="kategori">{KATEGORI[t.kategori]}</p>
+      <h1>{t.judul}</h1>
+      <p class="pengantar">{t.ringkasan}</p>
+    </header>
+
+    <Disclaimer varian="sisipan" />
+
+    <section aria-labelledby="judul-kartu" class="bagian-kartu">
+      <h2 id="judul-kartu">Mitos atau fakta?</h2>
+      <p class="teks-lemah">Baca klaimnya, tebak dulu, lalu lihat penjelasannya.</p>
+      <div class="daftar-kartu">
+        {t.klaim.map((k, i) => <KartuMitosFakta klaim={k} nomor={nomor} urutan={i + 1} total={t.klaim.length} />)}
+      </div>
+    </section>
+
+    <TandaBahaya butir={t.tandaBahaya} nomor={nomor} />
+
+    {t.konflik.length > 0 && (
+      <section class="konflik" aria-labelledby="judul-konflik">
+        <h2 id="judul-konflik">Perbedaan antarsumber</h2>
+        <ul>
+          {t.konflik.map((k) => (
+            <li>
+              <p>{k.uraian}</p>
+              <p class="teks-kecil">Dokumen: {k.dokumen.map(namaDok).join('; ')}. Diutamakan: <strong>{namaDok(k.diutamakan)}</strong> — {k.alasan}</p>
+              {k.keputusanPeninjau && <p class="teks-kecil">Keputusan peninjau: {k.keputusanPeninjau}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <DaftarRujukan daftar={daftar} />
+    <InfoPeninjau status={t.status} disusun={t.disusun} peninjauan={t.peninjauan} />
+  </div>
+</BaseLayout>
+
+<style>
+  .halaman-topik { padding-block: var(--s-5) var(--s-6); }
+  .remah { font-size: var(--ukuran-kecil); margin-bottom: var(--s-4); color: var(--warna-teks-lemah); }
+  .kategori { font-size: var(--ukuran-kecil); font-weight: 700; color: var(--warna-aksen); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--s-1); }
+  .pengantar { font-size: 1.15rem; color: var(--warna-teks-lemah); }
+  .bagian-kartu { margin-top: var(--s-6); }
+  .daftar-kartu { display: grid; gap: var(--s-5); }
+  .konflik { border: 2px dashed var(--warna-sebagian); border-radius: var(--radius); padding: var(--s-5); }
+</style>

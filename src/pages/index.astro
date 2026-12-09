@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KartuTopik from '../components/KartuTopik.astro';
 import { situs } from '../config/situs';
 import { tautan } from '../lib/tautan';
+import { semuaTopik } from '../lib/konten';
 
+const topik = (await semuaTopik()).slice(0, 6);
 const pilar = [
   { judul: 'Mitos vs Fakta', isi: 'Balik kartu untuk melihat penjelasan, tips praktis, dan kapan perlu ke fasilitas kesehatan.' },
   { judul: 'Belajar sambil bermain', isi: 'Kuis singkat per topik, progres, dan lencana. Tanpa akun, tersimpan di perangkatmu.' },
@@ -26,8 +29,20 @@ const pilar = [
     </div>
   </section>
 
-  <section class="wadah-lebar" aria-labelledby="judul-pilar">
-    <h2 id="judul-pilar" class="sr-only">Yang bisa kamu lakukan</h2>
+  <section class="wadah-lebar bagian" aria-labelledby="judul-topik">
+    <div class="judul-baris">
+      <h2 id="judul-topik">Topik</h2>
+      {topik.length > 0 && <a href={tautan('/topik/')}>Lihat semua topik</a>}
+    </div>
+    {topik.length === 0 ? (
+      <div class="kartu-dasar"><p>Topik pertama sedang diverifikasi oleh tenaga kesehatan. Kembali lagi nanti, ya.</p></div>
+    ) : (
+      <div class="kisi">{topik.map((t) => <KartuTopik id={t.id} t={t.data} />)}</div>
+    )}
+  </section>
+
+  <section class="wadah-lebar bagian" aria-labelledby="judul-pilar">
+    <h2 id="judul-pilar">Cara belajar di {situs.nama}</h2>
     <ul class="pilar">
       {pilar.map((p) => (
         <li class="kartu-dasar">
@@ -37,24 +52,30 @@ const pilar = [
       ))}
     </ul>
   </section>
+
+  <section class="wadah-lebar bagian" aria-labelledby="judul-bukan">
+    <div class="bukan kartu-dasar">
+      <h2 id="judul-bukan">Ini bukan alat diagnosis</h2>
+      <p>{situs.nama} tidak memeriksa gejala, tidak menebak penyakit, dan tidak memberikan dosis obat. Untuk keluhan kesehatan, temui tenaga kesehatan.</p>
+      <a href={tautan('/tanda-bahaya/')}>Kenali tanda bahaya yang perlu segera ke faskes</a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .pahlawan {
-    background: linear-gradient(180deg, var(--warna-utama-lembut), var(--warna-latar));
-    padding-block: var(--s-7) var(--s-6);
-  }
+  .pahlawan { background: linear-gradient(180deg, var(--warna-utama-lembut), var(--warna-latar)); padding-block: var(--s-7) var(--s-6); }
   .label {
     display: inline-block; font-size: var(--ukuran-kecil); font-weight: 600;
-    color: var(--warna-aksen); background: var(--warna-aksen-lembut);
-    padding: var(--s-1) var(--s-3); border-radius: 999px;
+    color: var(--warna-aksen); background: var(--warna-aksen-lembut); padding: var(--s-1) var(--s-3); border-radius: 999px;
   }
   .pengantar { font-size: 1.2rem; color: var(--warna-teks-lemah); max-width: 38rem; }
   .aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
-  .pilar {
-    list-style: none; padding: 0; margin: var(--s-5) auto 0;
-    display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  }
+  .bagian { margin-top: var(--s-6); }
+  .judul-baris { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+  .kisi { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .pilar { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
   .pilar li + li { margin: 0; }
   .pilar p { margin: 0; }
+  .bukan { border-left: 6px solid var(--warna-utama); }
+  .bukan p { max-width: 44rem; }
 </style>
