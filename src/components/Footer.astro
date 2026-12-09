@@ -12,6 +12,7 @@ import Disclaimer from './Disclaimer.astro';
       </p>
       <a class="teks-kecil" href={tautan('/tentang/')}>Metode &amp; sumber</a>
     </div>
+    <p class="teks-kecil status-offline" data-status-offline hidden>✓ Tersimpan di perangkat ini: situs bisa dibuka tanpa sinyal.</p>
   </div>
 </footer>
 
@@ -19,4 +20,6 @@ import Disclaimer from './Disclaimer.astro';
   .kaki { margin-top: var(--s-7); padding-block: var(--s-5) var(--s-6); border-top: 1px solid var(--warna-garis); background: var(--warna-permukaan); }
   .kaki__baris { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); }
   .kaki__baris p { margin: 0; }
+  .status-offline { margin: var(--s-3) 0 0; color: var(--warna-fakta); font-weight: 600; }
+  .status-offline[hidden] { display: none; }
 </style>

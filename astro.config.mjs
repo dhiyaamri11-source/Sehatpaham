@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import serviceWorker from './integrasi/service-worker.mjs';
 
 // Untuk GitHub Pages proyek (https://<user>.github.io/<repo>/), set saat build:
 //   SITE_URL=https://<user>.github.io  BASE_PATH=/<repo>
@@ -18,4 +19,5 @@ export default defineConfig({
   },
   // Tanpa prefetch & tanpa integrasi UI-framework: JS klien seminimal mungkin.
   prefetch: false,
+  integrations: [serviceWorker()],
 });

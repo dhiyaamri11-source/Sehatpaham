@@ -28,6 +28,14 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 - `src/config/situs.ts` — nama situs & teks antarmuka (bukan konten medis)
 - `src/styles/tokens.css` — warna, tipografi, spasi (kontras diuji otomatis)
 
+## Offline (PWA)
+
+- Service worker dibuat otomatis saat build oleh `integrasi/service-worker.mjs`: semua berkas di `dist/` (kecuali `sw.js` dan `404.html`) disimpan untuk offline. Versinya berupa hash isi build, jadi setiap perubahan konten menghasilkan versi baru.
+- Strategi cache-first (hemat kuota saat sinyal lemah). Versi baru menunggu sampai pengguna memilih **Muat ulang**; pemasangan pertama tidak memuat ulang halaman.
+- Halaman yang belum tersimpan saat offline diarahkan ke `/offline/`.
+- Service worker hanya aktif di build produksi (`npm run build`), tidak di `npm run dev`.
+- Ikon PNG dibuat dari desain SVG dengan `node scripts/buat-ikon.mjs` (hasilnya di-commit di `public/icons/`).
+
 ## Status tahap
 
 - [x] Tahap 0 — Fondasi
@@ -36,5 +44,5 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 - [x] Tahap 3 — Kartu interaktif & toggle nakes
 - [x] Tahap 4 — Kuis, progres, lencana (progres & lencana hanya di perangkat, tanpa akun)
 - [x] Tahap 5 — Kartu cetak & modul guru (`/cetak/`, `/guru/`)
-- [ ] Tahap 6 — PWA offline
+- [x] Tahap 6 — PWA offline (service worker, manifest, ikon, halaman offline, pemberitahuan versi baru)
 - [ ] Tahap 7 — Penyelesaian & deploy

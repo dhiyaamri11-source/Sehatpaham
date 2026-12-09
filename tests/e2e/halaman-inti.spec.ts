@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const HALAMAN = ['/', '/topik/', '/topik/demam-anak/', '/topik/imunisasi/', '/topik/antibiotik/', '/topik/antibiotik/kuis/', '/progres/', '/cetak/', '/cetak/semua/', '/guru/', '/guru/demam-anak/smp/', '/tanda-bahaya/', '/tentang/'];
+const HALAMAN = ['/', '/topik/', '/topik/demam-anak/', '/topik/imunisasi/', '/topik/antibiotik/', '/topik/antibiotik/kuis/', '/progres/', '/cetak/', '/cetak/semua/', '/guru/', '/guru/demam-anak/smp/', '/tanda-bahaya/', '/tentang/', '/offline/'];
 
 for (const url of HALAMAN) {
   test.describe(url, () => {

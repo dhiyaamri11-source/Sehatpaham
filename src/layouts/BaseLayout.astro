@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Notifikasi from '../components/Notifikasi.astro';
 import KatalogProgres from '../components/KatalogProgres.astro';
+import Pembaruan from '../components/Pembaruan.astro';
 import { situs } from '../config/situs';
 import { tautan } from '../lib/tautan';
 import { MODE_PRATINJAU } from '../lib/konten';
@@ -27,6 +28,8 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
     <meta name="description" content={deskripsi} />
     <meta name="theme-color" content="#0b6b63" />
     <link rel="icon" href={tautan('favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={tautan('manifest.webmanifest')} />
+    <link rel="apple-touch-icon" href={tautan('icons/apple-touch-icon.png')} />
   </head>
   <body data-cetak={cetak}>
     <a class="lompat-konten" href="#konten">Lompat ke konten</a>
@@ -36,6 +39,7 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
       </div>
     )}
     <Header />
+    <div class="pita-offline" id="pita-offline" hidden>Kamu sedang offline — menampilkan halaman yang tersimpan di perangkat.</div>
     <div class="pita-bahaya">
       <div class="wadah-lebar">
         <a href={tautan('/tanda-bahaya/')}>
@@ -50,10 +54,19 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
     <Footer />
     <Notifikasi />
     <KatalogProgres />
+    <Pembaruan />
   </body>
 </html>
 
+<script>
+  import { pasangPwa } from '../scripts/pwa';
+  // Hanya di build produksi (dev server tidak memakai service worker).
+  if (import.meta.env.PROD) pasangPwa(import.meta.env.BASE_URL.replace(/\/?$/, '/'));
+</script>
+
 <style>
+  .pita-offline { background: var(--warna-teks); color: #fff; text-align: center; font-size: 0.9rem; padding: var(--s-2) var(--s-4); }
+  .pita-offline[hidden] { display: none; }
   .pita-pratinjau {
     background: #3b2a00; color: #fff; text-align: center; font-size: 0.9rem; padding: var(--s-2) var(--s-4);
   }

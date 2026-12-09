@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { tautan } from '../lib/tautan';
+---
+<BaseLayout judul="Sedang offline">
+  <div class="wadah halaman">
+    <h1>Kamu sedang offline</h1>
+    <p>Halaman ini belum tersimpan di perangkatmu, jadi belum bisa dibuka tanpa sinyal. Halaman lain yang sudah tersimpan tetap bisa dibuka:</p>
+    <ul>
+      <li><a href={tautan('/')}>Beranda</a></li>
+      <li><a href={tautan('/topik/')}>Daftar topik</a></li>
+      <li><a href={tautan('/tanda-bahaya/')}>Tanda bahaya umum &amp; nomor darurat</a></li>
+    </ul>
+    <p class="teks-lemah">Bila ada tanda bahaya, jangan menunggu sinyal: segera ke fasilitas kesehatan terdekat.</p>
+  </div>
+</BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-6); }
+</style>

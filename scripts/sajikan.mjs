@@ -24,7 +24,10 @@ createServer(async (req, res) => {
       if (!req.url.split('?')[0].endsWith('/')) { res.writeHead(301, { Location: req.url.replace(/(\?|$)/, '/$1') }); return res.end(); }
       berkas = join(berkas, 'index.html');
     }
-    const isi = await readFile(berkas);
+    let isi = await readFile(berkas);
+    // Khusus tes: cookie "uji-sw=<x>" membuat sw.js tampak berubah → memicu alur "versi baru tersedia".
+    const uji = /(?:^|;\s*)uji-sw=([\w-]+)/.exec(req.headers.cookie ?? '');
+    if (uji && path.endsWith('/sw.js')) isi = Buffer.concat([isi, Buffer.from(`\n// uji ${uji[1]}\n`)]);
     res.writeHead(200, { 'Content-Type': MIME[extname(berkas)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(isi);
   } catch {
