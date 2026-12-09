@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BannerStatus from '../../components/BannerStatus.astro';
+import LembarKartu from '../../components/LembarKartu.astro';
+import PanduanCetakKartu from '../../components/PanduanCetakKartu.astro';
+import { semuaTopik } from '../../lib/konten';
+import { STATUS_KONTEN } from '../../lib/skema';
+import { kartuUntuk } from '../../lib/kartu-cetak';
+import { tautan } from '../../lib/tautan';
+
+const topik = await semuaTopik();
+const kartu = await kartuUntuk(topik, Astro.site);
+// Status terendah di antara topik yang dicetak.
+const statusTerendah = topik.length ? STATUS_KONTEN[Math.min(...topik.map((t) => STATUS_KONTEN.indexOf(t.data.status)))] : undefined;
+---
+<BaseLayout judul="Kartu cetak: semua topik" cetak="kartu">
+  <div class="lembar-kartu">
+    <div class="wadah atas">
+      <nav aria-label="Lokasi halaman" class="remah">
+        <a href={tautan('/cetak/')}>Kartu cetak</a> <span aria-hidden="true">›</span> <span aria-current="page">Semua topik</span>
+      </nav>
+      <h1>Kartu cetak: semua topik</h1>
+      {statusTerendah && <BannerStatus status={statusTerendah} />}
+      {kartu.length === 0 ? <p>Belum ada topik yang terbit.</p> : <PanduanCetakKartu jumlah={kartu.length} />}
+    </div>
+    <LembarKartu kartu={kartu} />
+  </div>
+</BaseLayout>
+<style>
+  .atas { padding-top: var(--s-5); }
+  .remah { font-size: var(--ukuran-kecil); margin-bottom: var(--s-4); color: var(--warna-teks-lemah); }
+</style>

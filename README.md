@@ -35,6 +35,6 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 - [x] Tahap 2 — Halaman inti
 - [x] Tahap 3 — Kartu interaktif & toggle nakes
 - [x] Tahap 4 — Kuis, progres, lencana (progres & lencana hanya di perangkat, tanpa akun)
-- [ ] Tahap 5 — Kartu cetak & modul guru
+- [x] Tahap 5 — Kartu cetak & modul guru (`/cetak/`, `/guru/`)
 - [ ] Tahap 6 — PWA offline
 - [ ] Tahap 7 — Penyelesaian & deploy

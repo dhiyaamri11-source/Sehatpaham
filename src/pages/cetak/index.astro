@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { semuaTopik } from '../../lib/konten';
+import { tautan } from '../../lib/tautan';
+const topik = await semuaTopik();
+const jumlah = topik.reduce((n, t) => n + t.data.klaim.length, 0);
+---
+<BaseLayout judul="Kartu cetak" deskripsi="Kartu mitos & fakta seukuran kartu remi, siap dicetak untuk kelas atau posyandu.">
+  <div class="wadah halaman">
+    <h1>Kartu cetak mitos &amp; fakta</h1>
+    <p>Kartu seukuran kartu remi (63 × 88 mm), 9 kartu per A4. Sisi depan berisi klaim, sisi belakang berisi jawaban dan rujukannya. Cocok untuk kelas, posyandu, atau daerah dengan sinyal terbatas.</p>
+    {topik.length === 0 ? (
+      <p>Belum ada topik yang terbit.</p>
+    ) : (
+      <ul class="daftar">
+        {topik.map((t) => (
+          <li><a href={tautan(`/cetak/${t.id}/`)}>{t.data.judul}</a> <span class="teks-lemah teks-kecil">({t.data.klaim.length} kartu)</span></li>
+        ))}
+        <li><a href={tautan('/cetak/semua/')}><strong>Semua topik</strong></a> <span class="teks-lemah teks-kecil">({jumlah} kartu)</span></li>
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-5) var(--s-6); }
+  .daftar li { margin-bottom: var(--s-2); }
+</style>

@@ -1,0 +1,23 @@
+---
+interface Props { jumlah: number }
+const { jumlah } = Astro.props;
+const lembar = Math.ceil(jumlah / 9);
+---
+<div class="panduan kartu-dasar">
+  <p><strong>{jumlah} kartu</strong> ukuran kartu remi (63 × 88 mm), 9 kartu per kertas A4 — total {lembar * 2} halaman ({lembar} lembar bolak-balik).</p>
+  <ol>
+    <li>Pilih kertas <strong>A4</strong>, skala <strong>100% / ukuran sebenarnya</strong> (jangan "sesuaikan dengan halaman"), dan matikan header/footer peramban.</li>
+    <li>Cetak <strong>bolak-balik, balik pada sisi panjang</strong>. Sisi belakang sudah dicerminkan agar jawaban jatuh tepat di balik klaimnya.</li>
+    <li>Tanpa printer bolak-balik: cetak semua halaman, lalu tempel tiap halaman jawaban di balik halaman klaimnya (balik kertas ke kiri/kanan).</li>
+    <li>Gunting mengikuti garis putus-putus.</li>
+  </ol>
+  <p class="teks-kecil teks-lemah">Bisa juga disimpan sebagai PDF lewat menu cetak peramban.</p>
+  <button type="button" class="tombol hanya-js" data-cetak>Cetak / simpan PDF</button>
+</div>
+<script>
+  document.querySelector('[data-cetak]')?.addEventListener('click', () => window.print());
+</script>
+<style>
+  .panduan ol { padding-left: 1.3em; }
+  .panduan li { margin-bottom: var(--s-1); }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BannerStatus from '../../components/BannerStatus.astro';
+import LembarKartu from '../../components/LembarKartu.astro';
+import PanduanCetakKartu from '../../components/PanduanCetakKartu.astro';
+import { semuaTopik } from '../../lib/konten';
+import { kartuUntuk } from '../../lib/kartu-cetak';
+import { tautan } from '../../lib/tautan';
+
+export async function getStaticPaths() {
+  const topik = await semuaTopik();
+  if (topik.some((t) => t.id === 'semua')) throw new Error('Id topik "semua" bentrok dengan /cetak/semua/.');
+  return topik.map((t) => ({ params: { id: t.id }, props: { entri: t } }));
+}
+const { entri } = Astro.props;
+const kartu = await kartuUntuk([entri], Astro.site);
+---
+<BaseLayout judul={`Kartu cetak: ${entri.data.judul}`} cetak="kartu">
+  <div class="lembar-kartu">
+    <div class="wadah atas">
+      <nav aria-label="Lokasi halaman" class="remah">
+        <a href={tautan('/cetak/')}>Kartu cetak</a> <span aria-hidden="true">›</span> <span aria-current="page">{entri.data.judul}</span>
+      </nav>
+      <h1>Kartu cetak: {entri.data.judul}</h1>
+      <BannerStatus status={entri.data.status} />
+      <PanduanCetakKartu jumlah={kartu.length} />
+    </div>
+    <LembarKartu kartu={kartu} />
+  </div>
+</BaseLayout>
+<style>
+  .atas { padding-top: var(--s-5); }
+  .remah { font-size: var(--ukuran-kecil); margin-bottom: var(--s-4); color: var(--warna-teks-lemah); }
+</style>

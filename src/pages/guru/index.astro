@@ -1,7 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SegeraHadir from '../../components/SegeraHadir.astro';
+import { semuaTopik } from '../../lib/konten';
+import { tautan } from '../../lib/tautan';
+import { JENJANG, CATATAN_GURU, type Jenjang } from '../../config/guru';
+const topik = await semuaTopik();
+const jenjang = Object.keys(JENJANG) as Jenjang[];
 ---
-<BaseLayout judul="Untuk Guru">
-  <SegeraHadir judul="Untuk Guru" tahap={5} keterangan="Modul siap cetak per jenjang SD, SMP, dan SMA." />
+<BaseLayout judul="Untuk Guru" deskripsi="Modul kelas 15–30 menit per jenjang SD, SMP, SMA, siap cetak, beserta kartu cetak mitos & fakta.">
+  <div class="wadah halaman">
+    <h1>Untuk guru</h1>
+    <p>Modul singkat (15–30 menit) per jenjang: tujuan pembelajaran, langkah kegiatan, pertanyaan diskusi, dan kunci jawaban beserta rujukannya. Semua modul siap dicetak atau disimpan sebagai PDF.</p>
+    <p><a href={tautan('/cetak/')}>Kartu cetak mitos &amp; fakta</a> bisa dipakai sebagai bahan kegiatan.</p>
+
+    <h2>Modul per topik</h2>
+    {topik.length === 0 ? (
+      <p>Belum ada topik yang terbit.</p>
+    ) : (
+      <ul class="daftar-modul">
+        {topik.map((t) => (
+          <li class="kartu-dasar">
+            <h3>{t.data.judul}</h3>
+            <ul class="jenjang">
+              {jenjang.map((j) => {
+                const m = t.data.modulGuru[j];
+                return m ? (
+                  <li><a class="tombol tombol--garis" href={tautan(`/guru/${t.id}/${j}/`)}>{JENJANG[j]} <span class="teks-kecil">· {m.durasiMenit} menit</span></a></li>
+                ) : (
+                  <li class="teks-lemah teks-kecil">{JENJANG[j]}: belum tersedia</li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <h2>Sebelum mengajar</h2>
+    <ul>{CATATAN_GURU.map((x) => <li>{x}</li>)}</ul>
+  </div>
 </BaseLayout>
+<style>
+  .halaman { padding-block: var(--s-5) var(--s-6); }
+  .daftar-modul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+  .daftar-modul h3 { margin-top: 0; }
+  .jenjang { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+</style>

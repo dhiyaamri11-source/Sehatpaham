@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BannerStatus from '../../../components/BannerStatus.astro';
+import LabelStatus from '../../../components/LabelStatus.astro';
+import TandaBahaya from '../../../components/TandaBahaya.astro';
+import DaftarRujukan from '../../../components/DaftarRujukan.astro';
+import InfoPeninjau from '../../../components/InfoPeninjau.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import { semuaTopik, sumberMap } from '../../../lib/konten';
+import { nomoriRujukan } from '../../../lib/rujukan';
+import { rujukanKlaim } from '../../../lib/cetak';
+import { tautan } from '../../../lib/tautan';
+import { JENJANG, CATATAN_GURU, type Jenjang } from '../../../config/guru';
+
+export async function getStaticPaths() {
+  const topik = await semuaTopik();
+  return topik.flatMap((t) =>
+    (Object.keys(JENJANG) as Jenjang[])
+      .filter((j) => t.data.modulGuru[j])
+      .map((j) => ({ params: { id: t.id, jenjang: j }, props: { entri: t, jenjang: j } })),
+  );
+}
+const { entri, jenjang } = Astro.props as { entri: Awaited<ReturnType<typeof semuaTopik>>[number]; jenjang: Jenjang };
+const t = entri.data;
+const m = t.modulGuru[jenjang]!;
+const sumber = await sumberMap();
+const dasarTb = t.tandaBahaya.flatMap((b) => b.dasar);
+const { nomor, daftar } = nomoriRujukan(dasarTb, t.kutipan, sumber);
+const daftarTb = daftar.filter((d) => dasarTb.includes(d.kutipan.id));
+let mulai = 0;
+const langkah = m.aktivitas.map((a) => {
+  const r = { ...a, dari: mulai, sampai: mulai + a.menit };
+  mulai += a.menit;
+  return r;
+});
+const lain = (Object.keys(JENJANG) as Jenjang[]).filter((j) => j !== jenjang && t.modulGuru[j]);
+---
+<BaseLayout judul={`Modul guru ${JENJANG[jenjang]}: ${t.judul}`} deskripsi={`Modul kelas ${m.durasiMenit} menit untuk ${JENJANG[jenjang]} tentang ${t.judul.toLowerCase()}.`} cetak="dokumen">
+  <article class="wadah modul">
+    <nav aria-label="Lokasi halaman" class="remah">
+      <a href={tautan('/guru/')}>Untuk Guru</a> <span aria-hidden="true">›</span> <span aria-current="page">{t.judul} · {JENJANG[jenjang]}</span>
+    </nav>
+
+    <BannerStatus status={t.status} />
+
+    <header>
+      <p class="label-modul">Modul guru · {JENJANG[jenjang]}</p>
+      <h1>{t.judul}</h1>
+      <ul class="meta">
+        <li><strong>Durasi:</strong> {m.durasiMenit} menit</li>
+        <li><strong>Jenjang:</strong> {JENJANG[jenjang]}</li>
+        <li><strong>Topik:</strong> <a href={tautan(`/topik/${entri.id}/`)}>{t.judul}</a></li>
+      </ul>
+      <div class="aksi tidak-dicetak">
+        <button type="button" class="tombol hanya-js" data-cetak>Cetak / simpan PDF</button>
+        <a class="tombol tombol--garis" href={tautan(`/cetak/${entri.id}/`)}>Kartu cetak topik ini</a>
+      </div>
+      {lain.length > 0 && (
+        <p class="teks-kecil tidak-dicetak">Jenjang lain: {lain.map((j, i) => <>{i > 0 && ' · '}<a href={tautan(`/guru/${entri.id}/${j}/`)}>{JENJANG[j]}</a></>)}</p>
+      )}
+    </header>
+
+    <section aria-labelledby="h-tujuan">
+      <h2 id="h-tujuan">Tujuan pembelajaran</h2>
+      <p class="teks-lemah">Setelah kegiatan ini:</p>
+      <ol>{m.tujuanBelajar.map((x) => <li>{x}</li>)}</ol>
+    </section>
+
+    {m.bahan.length > 0 && (
+      <section aria-labelledby="h-bahan">
+        <h2 id="h-bahan">Bahan &amp; persiapan</h2>
+        <ul>{m.bahan.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
+
+    <section aria-labelledby="h-kegiatan">
+      <h2 id="h-kegiatan">Langkah kegiatan ({m.durasiMenit} menit)</h2>
+      <table class="tabel-kegiatan">
+        <thead><tr><th scope="col">Waktu</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          {langkah.map((l) => (
+            <tr>
+              <th scope="row"><span class="nowrap">Menit {l.dari}–{l.sampai}</span><br /><span class="teks-lemah teks-kecil">({l.menit} menit)</span></th>
+              <td>{l.langkah}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-diskusi">
+      <h2 id="h-diskusi">Pertanyaan diskusi</h2>
+      <ol>{m.pertanyaanDiskusi.map((x) => <li>{x}</li>)}</ol>
+    </section>
+
+    <section aria-labelledby="h-bekal" class="bekal">
+      <h2 id="h-bekal">Bekal guru: kunci mitos &amp; fakta</h2>
+      <ul class="daftar-kunci">
+        {t.klaim.map((k) => (
+          <li>
+            <p class="kunci__klaim">“{k.pernyataan}”</p>
+            <LabelStatus status={k.status} />
+            <p>{k.ringkasKartu}</p>
+            <p class="teks-kecil teks-lemah">Rujukan: {rujukanKlaim(k, t.kutipan, sumber)}. Penjelasan lengkap: <a href={tautan(`/topik/${entri.id}/?lapisan=masyarakat#kartu-${k.id}`)}>halaman topik</a>.</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-catatan">
+      <h2 id="h-catatan">Catatan untuk guru</h2>
+      <ul>{CATATAN_GURU.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <TandaBahaya butir={t.tandaBahaya} nomor={nomor} />
+    <Disclaimer varian="sisipan" />
+    <DaftarRujukan daftar={daftarTb} />
+    <InfoPeninjau status={t.status} disusun={t.disusun} peninjauan={t.peninjauan} />
+  </article>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-cetak]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .modul { padding-block: var(--s-5) var(--s-6); }
+  .remah { font-size: var(--ukuran-kecil); margin-bottom: var(--s-4); color: var(--warna-teks-lemah); }
+  .label-modul { font-size: var(--ukuran-kecil); font-weight: 700; color: var(--warna-aksen); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--s-1); }
+  .meta { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
+  .aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-block: var(--s-4); }
+  section { margin-top: var(--s-6); }
+  .tabel-kegiatan { width: 100%; border-collapse: collapse; }
+  .tabel-kegiatan th, .tabel-kegiatan td { border: 1px solid var(--warna-garis); padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+  .tabel-kegiatan thead th { background: var(--warna-permukaan-2); }
+  .tabel-kegiatan tbody th { width: 8.5em; font-weight: 600; }
+  .nowrap { white-space: nowrap; }
+  .daftar-kunci { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+  .daftar-kunci li { border-left: 4px solid var(--warna-garis); padding-left: var(--s-4); }
+  .daftar-kunci p { margin: var(--s-1) 0; }
+  .kunci__klaim { font-weight: 700; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 15mm; }
+    .modul { width: auto; padding: 0; }
+    section, .daftar-kunci li, tr { break-inside: avoid; }
+    h2 { break-after: avoid; }
+    section { margin-top: 6mm; }
+  }
+</style>

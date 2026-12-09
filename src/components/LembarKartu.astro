@@ -1,0 +1,105 @@
+---
+import type { Klaim, StatusKonten } from '../lib/skema';
+import { bagiLembar, posisi, KARTU } from '../lib/cetak';
+import LabelStatus from './LabelStatus.astro';
+import { situs } from '../config/situs';
+
+export interface KartuCetak {
+  topik: string;
+  judulTopik: string;
+  status: StatusKonten;
+  klaim: Klaim;
+  rujukan: string;
+  url: string;
+  nomor: number;
+  total: number;
+}
+interface Props { kartu: KartuCetak[] }
+const { kartu } = Astro.props;
+const lembar = bagiLembar(kartu);
+const gaya = (i: number, sisi: 'depan' | 'belakang') => {
+  const p = posisi(i, sisi);
+  return `--baris:${p.baris};--kolom:${p.kolom}`;
+};
+---
+{lembar.map((isi, n) => (
+  <>
+    <section class="lembar lembar--depan" aria-label={`Lembar ${n + 1}, sisi depan (klaim)`}>
+      <h2 class="lembar__judul">Lembar {n + 1} · sisi depan (klaim)</h2>
+      <div class="lembar__isi">
+        {isi.map((k, i) => (
+          <article class="kc kc--depan" style={gaya(i, 'depan')} data-kartu-cetak={`${k.topik}/${k.klaim.id}`}>
+            {k.status !== 'terbit' && <p class="kc__draf">DRAF — belum ditinjau</p>}
+            <p class="kc__atas">{situs.nama} · {k.judulTopik}</p>
+            <div class="kc__tengah">
+              <p class="kc__tanya">Mitos atau fakta?</p>
+              <p class="kc__klaim">“{k.klaim.pernyataan}”</p>
+            </div>
+            <p class="kc__bawah"><span>Balik kartu untuk jawabannya</span><span>{k.nomor}/{k.total}</span></p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="lembar lembar--belakang" aria-label={`Lembar ${n + 1}, sisi belakang (jawaban)`}>
+      <h2 class="lembar__judul">Lembar {n + 1} · sisi belakang (jawaban, posisi dicerminkan)</h2>
+      <div class="lembar__isi">
+        {isi.map((k, i) => (
+          <article class="kc kc--belakang" style={gaya(i, 'belakang')} data-kartu-cetak-belakang={`${k.topik}/${k.klaim.id}`}>
+            {k.status !== 'terbit' && <p class="kc__draf">DRAF — belum ditinjau</p>}
+            <div class="kc__status"><LabelStatus status={k.klaim.status} /></div>
+            <p class="kc__ringkas">{k.klaim.ringkasKartu}</p>
+            <p class="kc__rujukan"><strong>Rujukan:</strong> {k.rujukan || '[TIDAK DITEMUKAN — PERLU CEK MANUAL]'}</p>
+            <div class="kc__kaki">
+              <p>Edukasi, bukan diagnosis. Ada tanda bahaya? Segera ke fasilitas kesehatan.</p>
+              <p class="kc__url">{k.url}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </>
+))}
+
+<style define:vars={{ lebar: `${KARTU.lebarMm}mm`, tinggi: `${KARTU.tinggiMm}mm` }}>
+  .lembar { margin-block: var(--s-5); }
+  .lembar__judul { font-size: 1rem; color: var(--warna-teks-lemah); text-align: center; }
+  .lembar__isi {
+    display: grid; grid-template-columns: repeat(auto-fill, var(--lebar)); grid-auto-rows: var(--tinggi);
+    justify-content: center; gap: var(--s-3);
+  }
+  .kc {
+    position: relative; width: var(--lebar); height: var(--tinggi); box-sizing: border-box;
+    padding: 4mm; display: flex; flex-direction: column; overflow: hidden;
+    background: #fff; color: #1c2a2a; border: 0.3mm dashed #9aa8a6; border-radius: 3mm;
+    font-size: 8pt; line-height: 1.3;
+  }
+  .kc p { margin: 0; max-width: none; }
+  .kc--depan { background: var(--warna-utama-lembut); }
+  .kc__atas { font-size: 6.5pt; font-weight: 700; color: var(--warna-utama-gelap); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kc__tengah { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2mm; }
+  .kc__tanya { font-size: 7.5pt; font-weight: 700; color: var(--warna-aksen); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kc__klaim { font-size: 11pt; font-weight: 700; line-height: 1.25; }
+  .kc__bawah { display: flex; justify-content: space-between; font-size: 6.5pt; color: #4a5a59; }
+  .kc__status { margin-bottom: 2.5mm; }
+  .kc__status :global(.label-status) { font-size: 9pt; }
+  .kc__ringkas { font-size: 8.5pt; flex: 1; }
+  .kc__rujukan { font-size: 6pt; color: #4a5a59; margin-top: 2mm; }
+  .kc__kaki { margin-top: 2mm; padding-top: 1.5mm; border-top: 0.2mm solid #d5dedc; font-size: 6pt; color: #4a5a59; }
+  .kc__url { word-break: break-all; }
+  .kc__draf {
+    align-self: flex-start; margin-bottom: 1.5mm; font-size: 5.5pt; font-weight: 800;
+    color: #fff; background: #3b2a00; padding: 0.4mm 1.5mm; border-radius: 1mm;
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    .lembar { margin: 0; width: 210mm; height: 297mm; display: grid; place-content: center; break-after: page; break-inside: avoid; }
+    .lembar:last-child { break-after: auto; }
+    .lembar__judul { display: none; }
+    .lembar__isi {
+      grid-template-columns: repeat(3, var(--lebar)); grid-template-rows: repeat(3, var(--tinggi));
+      grid-auto-rows: unset; gap: 0;
+    }
+    .kc { grid-row: var(--baris); grid-column: var(--kolom); border-radius: 0; }
+  }
+</style>

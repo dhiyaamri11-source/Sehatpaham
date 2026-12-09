@@ -11,8 +11,10 @@ import { MODE_PRATINJAU } from '../lib/konten';
 interface Props {
   judul?: string;
   deskripsi?: string;
+  /** Gaya cetak: 'kartu' = hanya lembar kartu; 'dokumen' = isi halaman tanpa navigasi situs. */
+  cetak?: 'kartu' | 'dokumen';
 }
-const { judul, deskripsi = situs.deskripsi } = Astro.props;
+const { judul, deskripsi = situs.deskripsi, cetak } = Astro.props;
 const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — ${situs.slogan}`;
 ---
 <!doctype html>
@@ -26,7 +28,7 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
     <meta name="theme-color" content="#0b6b63" />
     <link rel="icon" href={tautan('favicon.svg')} type="image/svg+xml" />
   </head>
-  <body>
+  <body data-cetak={cetak}>
     <a class="lompat-konten" href="#konten">Lompat ke konten</a>
     {MODE_PRATINJAU && (
       <div class="pita-pratinjau" role="note">

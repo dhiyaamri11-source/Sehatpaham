@@ -83,3 +83,18 @@ img, svg { max-width: 100%; height: auto; }
 /* Elemen yang hanya berguna bila JavaScript aktif (mis. tombol balik kartu, tab lapisan). */
 html:not(.js) .hanya-js { display: none !important; }
 html.js .tanpa-js { display: none !important; }
+
+/* ───────── Cetak ───────── */
+@media print {
+  :root { font-size: 11pt; }
+  body { background: #fff; }
+  .lompat-konten, .kepala, .pita-bahaya, .pita-pratinjau, .notifikasi, .tidak-dicetak, .remah { display: none !important; }
+  a { color: inherit; }
+  .kartu-dasar { box-shadow: none; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* Lembar kartu: hanya lembar yang dicetak. */
+  body[data-cetak='kartu'] .kaki, body[data-cetak='kartu'] main > :not(.lembar-kartu) { display: none !important; }
+  body[data-cetak='kartu'] main > .lembar-kartu > :not(.lembar) { display: none !important; }
+  body[data-cetak='dokumen'] .kaki { margin-top: 8mm; padding: 0; border: 0; }
+  body[data-cetak='dokumen'] .kaki__baris { display: none; }
+}

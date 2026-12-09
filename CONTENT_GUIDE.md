@@ -204,6 +204,13 @@ modulGuru:
 
 Fakta medis di kuis dan modul guru harus berasal dari klaim di topik yang sama.
 
+**Di mana teks ini tampil:**
+
+- `ringkasKartu` dicetak di sisi belakang kartu (`/cetak/<id>/`) dan di bagian "Bekal guru" pada modul. Sebut dokumennya di kalimat (mis. "Permenkes 28/2021 — …"). Daftar rujukan di kartu diambil otomatis dari `dasar` pada `masyarakat.penjelasan`.
+- Pembahasan kuis tidak punya nomor rujukan sendiri. Pembaca diarahkan ke kartu `klaimTerkait`, jadi peninjau wajib memastikan pembahasan sesuai isi kartu tersebut.
+- Kartu cetak dan modul dari konten yang belum `terbit` diberi label "DRAF — belum ditinjau" dan hanya ada di build pratinjau.
+- Setelah mengubah teks kartu, jalankan `npm run test:e2e`: tes akan gagal bila teks terlalu panjang dan terpotong di kartu 63 × 88 mm.
+
 ---
 
 ## 4. Langkah menambah topik baru

@@ -44,7 +44,7 @@ const namaDok = (id: string) => sumber.get(id)?.judul ?? id;
     <ToggleLapisan>
       <div slot="masyarakat" class="bagian-kartu">
         <h2 id="judul-kartu">Mitos atau fakta?</h2>
-        <p class="teks-lemah">Baca klaimnya, tebak dulu, lalu balik kartunya.</p>
+        <p class="teks-lemah">Baca klaimnya, tebak dulu, lalu balik kartunya. <a href={tautan(`/cetak/${entri.id}/`)}>Versi kartu cetak</a></p>
         <div class="daftar-kartu">
           {t.klaim.map((k, i) => <KartuMitosFakta klaim={k} nomor={nomor} urutan={i + 1} total={t.klaim.length} topik={entri.id} />)}
         </div>
