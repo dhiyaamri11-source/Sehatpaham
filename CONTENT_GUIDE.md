@@ -213,6 +213,10 @@ Fakta medis di kuis dan modul guru harus berasal dari klaim di topik yang sama.
 
 ---
 
+**Lembar tinjauan cetak:** `npm run lembar-tinjauan` membuat `tinjauan/lembar-tinjauan.pdf`, berisi setiap kalimat berdampingan dengan kutipan, halaman, hasil cek otomatis, dan kolom penilaian untuk peninjau.
+
+---
+
 ## 4. Langkah menambah topik baru
 
 1. Salin `src/templat/topik-baru.yaml` ke `src/content/topik/<id-topik>.yaml`.

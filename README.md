@@ -32,7 +32,7 @@ Tiga topik (Demam pada Anak, Imunisasi, Antibiotik) dan halaman tanda bahaya umu
 
 - **Versi publik masih kosong** (beranda, daftar topik, kartu cetak, dan modul menulis "Belum ada topik yang terbit").
 - Untuk peninjauan atau demo, gunakan **build pratinjau** (`npm run build:pratinjau`). Semua halaman pratinjau diberi pita "Mode pratinjau" dan banner status, dan kartu cetaknya berlabel "DRAF".
-- Masih ada 9 penanda `[TIDAK DITEMUKAN — PERLU CEK MANUAL]` (3 di konten, 6 di metadata dokumen sumber) yang harus diselesaikan peninjau sebelum status bisa dinaikkan. `npm run cek-konten` menampilkan daftarnya.
+- Masih ada 8 penanda `[TIDAK DITEMUKAN — PERLU CEK MANUAL]` (3 di konten, 5 di metadata dokumen sumber) yang harus diselesaikan peninjau sebelum status bisa dinaikkan. `npm run cek-konten` menampilkan daftarnya.
 
 ## Menjalankan
 
@@ -54,6 +54,7 @@ npm run verify       # cek tipe + tes unit + build publik + cek kebocoran draf +
 npm run cek-konten   # cocokkan setiap kutipan dengan halaman PDF (butuh poppler-utils)
 npm run test:e2e     # build pratinjau + tes Playwright (ponsel & desktop)
 npm run lighthouse   # audit Lighthouse halaman utama (jalankan setelah build; set CHROME_PATH bila perlu)
+npm run lembar-tinjauan  # PDF lembar tinjauan untuk peninjau → tinjauan/lembar-tinjauan.pdf
 ```
 
 | Pemeriksaan | Isi |

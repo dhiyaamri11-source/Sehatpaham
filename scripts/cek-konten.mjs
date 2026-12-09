@@ -15,6 +15,8 @@ import { parse } from 'yaml';
 import { cariKutipan } from './lib/teks-sumber.mjs';
 
 const AKAR = new URL('..', import.meta.url).pathname;
+/** Baris komentar YAML ("# …") boleh menyebut penanda sebagai contoh; jangan dihitung. */
+const tanpaKomentar = (s) => s.split('\n').filter((b) => !/^\s*#/.test(b)).join('\n');
 const SUMBER_DIR = join(AKAR, 'sumber');
 const galat = [];
 const peringatan = [];
@@ -69,7 +71,7 @@ function periksaBerkas(rel) {
     }
   }
 
-  const nTidak = (teksMentah.match(/\[\s*TIDAK DITEMUKAN/gi) ?? []).length;
+  const nTidak = (tanpaKomentar(teksMentah).match(/\[\s*TIDAK DITEMUKAN/gi) ?? []).length;
   const nKonflik = (teksMentah.match(/\[\s*KONFLIK SUMBER/gi) ?? []).length;
   if (nTidak) peringatan.push(`${rel}: ${nTidak} penanda [TIDAK DITEMUKAN — PERLU CEK MANUAL] (status: ${data.status})`);
   if (nKonflik) peringatan.push(`${rel}: ${nKonflik} penanda [KONFLIK SUMBER] (status: ${data.status})`);
@@ -78,7 +80,7 @@ function periksaBerkas(rel) {
 for (const dir of ['src/content/topik', 'src/content/umum']) {
   for (const f of readdirSync(join(AKAR, dir)).filter((x) => x.endsWith('.yaml'))) periksaBerkas(`${dir}/${f}`);
 }
-const nTidakSumber = (readFileSync(join(AKAR, 'src/content/sumber.yaml'), 'utf8').match(/\[\s*TIDAK DITEMUKAN/gi) ?? []).length;
+const nTidakSumber = (tanpaKomentar(readFileSync(join(AKAR, 'src/content/sumber.yaml'), 'utf8')).match(/\[\s*TIDAK DITEMUKAN/gi) ?? []).length;
 if (nTidakSumber) peringatan.push(`src/content/sumber.yaml: ${nTidakSumber} penanda [TIDAK DITEMUKAN — PERLU CEK MANUAL] pada metadata dokumen`);
 
 console.log(`Diperiksa: ${sumber.length} dokumen, ${jumlahKutipan} kutipan.`);

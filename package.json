@@ -15,7 +15,8 @@
     "test:e2e": "npm run build:pratinjau && playwright test",
     "cek-anggaran": "node scripts/cek-anggaran.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "sajikan": "node scripts/sajikan.mjs 4321"
+    "sajikan": "node scripts/sajikan.mjs 4321",
+    "lembar-tinjauan": "node scripts/lembar-tinjauan.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {
