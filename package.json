@@ -8,11 +8,14 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "verify": "npm run check && npm run test && npm run build && node scripts/cek-publik.mjs",
+    "verify": "npm run check && npm run test && npm run build && node scripts/cek-publik.mjs && node scripts/cek-anggaran.mjs",
     "cek-konten": "node scripts/cek-konten.mjs",
     "build:pratinjau": "PRATINJAU=1 astro build",
     "dev:pratinjau": "PRATINJAU=1 astro dev",
-    "test:e2e": "npm run build:pratinjau && playwright test"
+    "test:e2e": "npm run build:pratinjau && playwright test",
+    "cek-anggaran": "node scripts/cek-anggaran.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "sajikan": "node scripts/sajikan.mjs 4321"
   },
   "license": "UNLICENSED",
   "dependencies": {

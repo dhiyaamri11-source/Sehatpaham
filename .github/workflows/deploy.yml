@@ -1,0 +1,76 @@
+# Periksa konten & kode, lalu terbitkan ke GitHub Pages.
+# Aktifkan sekali di GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Periksa & terbitkan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  periksa:
+    name: Periksa (tipe, unit, konten, e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pasang poppler (untuk memeriksa kutipan PDF)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: npm ci
+      - name: Tipe, tes unit, build publik, cek kebocoran, anggaran ukuran
+        run: npm run verify
+      - name: Kutipan sesuai halaman dokumen sumber
+        run: npm run cek-konten
+      - name: Pasang Chromium untuk Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Tes e2e (build pratinjau)
+        run: npm run test:e2e
+
+  build:
+    name: Build publik untuk GitHub Pages
+    needs: periksa
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build (hanya konten berstatus terbit)
+        run: npm run build && node scripts/cek-publik.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Terbitkan
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
