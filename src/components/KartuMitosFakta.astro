@@ -1,53 +1,95 @@
 ---
-// Kartu mitos/fakta. Sisi depan: klaim yang beredar. Sisi belakang: status + penjelasan lapisan masyarakat.
-// Interaksi membalik (tap/swipe/keyboard) ditambahkan pada Tahap 3; tanpa JS kedua sisi tampil berurutan.
+// Kartu mitos/fakta. Depan: klaim yang beredar. Belakang: status + penjelasan lapisan masyarakat.
+// Dengan JS: kartu bisa dibalik (tap sisi depan, swipe, tombol Enter/Spasi). Tanpa JS: kedua sisi tampil.
 import type { Klaim } from '../lib/skema';
 import LabelStatus from './LabelStatus.astro';
 import TeksBerujukan from './TeksBerujukan.astro';
-interface Props { klaim: Klaim; nomor: Map<string, number>; urutan: number; total: number }
-const { klaim, nomor, urutan, total } = Astro.props;
+interface Props { klaim: Klaim; nomor: Map<string, number>; urutan: number; total: number; topik: string }
+const { klaim, nomor, urutan, total, topik } = Astro.props;
 const m = klaim.masyarakat;
+const idBelakang = `belakang-${klaim.id}`;
+const idDepan = `depan-${klaim.id}`;
 ---
-<article class="kartu" id={`kartu-${klaim.id}`} data-kartu={klaim.id} aria-labelledby={`klaim-${klaim.id}`}>
-  <div class="kartu__depan">
-    <p class="kartu__nomor">Kartu {urutan} dari {total} · Klaim yang beredar</p>
-    <h3 id={`klaim-${klaim.id}`} class="kartu__klaim">“{klaim.pernyataan}”</h3>
-    <p class="kartu__tanya">Mitos atau fakta?</p>
-  </div>
-  <div class="kartu__belakang">
-    <LabelStatus status={klaim.status} besar />
-    <div class="kartu__bagian">
-      {m.penjelasan.map((p) => <TeksBerujukan p={p} nomor={nomor} />)}
+<article class="kartu" id={`kartu-${klaim.id}`} data-kartu={klaim.id} data-topik={topik} aria-labelledby={`klaim-${klaim.id}`}>
+  <div class="kartu__putar">
+    <div class="kartu__depan" id={idDepan} data-sisi="depan">
+      <p class="kartu__nomor">Kartu {urutan} dari {total} · Klaim yang beredar</p>
+      <h3 id={`klaim-${klaim.id}`} class="kartu__klaim">“{klaim.pernyataan}”</h3>
+      <p class="kartu__tanya">Mitos atau fakta?</p>
+      <button type="button" class="kartu__tombol hanya-js" data-balik aria-controls={idBelakang} aria-expanded="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+        Balik kartu<span class="sr-only">: lihat jawaban</span>
+      </button>
+      <p class="kartu__petunjuk hanya-js" aria-hidden="true">atau ketuk / geser kartu</p>
     </div>
-    {m.tips.length > 0 && (
-      <div class="kartu__bagian kartu__tips">
-        <h4>Tips praktis</h4>
-        <ul>{m.tips.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+    <div class="kartu__belakang" id={idBelakang} data-sisi="belakang" tabindex="-1" aria-label={`Jawaban kartu ${urutan}`}>
+      <p class="kartu__ulang hanya-js">“{klaim.pernyataan}”</p>
+      <LabelStatus status={klaim.status} besar />
+      <div class="kartu__bagian">
+        {m.penjelasan.map((p) => <TeksBerujukan p={p} nomor={nomor} />)}
       </div>
-    )}
-    {m.kapanKeFaskes.length > 0 && (
-      <div class="kartu__bagian kartu__faskes">
-        <h4>Kapan harus ke faskes?</h4>
-        <ul>{m.kapanKeFaskes.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
-      </div>
-    )}
+      {m.tips.length > 0 && (
+        <div class="kartu__bagian kartu__tips">
+          <h4>Tips praktis</h4>
+          <ul>{m.tips.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+        </div>
+      )}
+      {m.kapanKeFaskes.length > 0 && (
+        <div class="kartu__bagian kartu__faskes">
+          <h4>Kapan harus ke faskes?</h4>
+          <ul>{m.kapanKeFaskes.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+        </div>
+      )}
+      <button type="button" class="kartu__tombol kartu__tombol--garis hanya-js" data-balik aria-controls={idDepan} aria-expanded="true">
+        Kembali ke klaim
+      </button>
+    </div>
   </div>
 </article>
 
+<script>
+  import { pasangKartu } from '../scripts/kartu-balik';
+  pasangKartu();
+</script>
+
 <style>
-  .kartu {
+  .kartu { perspective: 1400px; }
+  .kartu__putar {
     background: var(--warna-permukaan); border: 1px solid var(--warna-garis);
     border-radius: var(--radius); box-shadow: var(--bayangan); overflow: hidden;
+    transition: transform calc(var(--durasi) * 0.9) ease-in;
+    touch-action: pan-y;
   }
   .kartu__depan { padding: var(--s-5); background: linear-gradient(135deg, var(--warna-utama-lembut), var(--warna-permukaan)); }
   .kartu__nomor { font-size: 0.85rem; font-weight: 600; color: var(--warna-teks-lemah); margin-bottom: var(--s-2); }
   .kartu__klaim { font-size: 1.3rem; margin: 0 0 var(--s-3); }
   .kartu__tanya { margin: 0; font-weight: 700; color: var(--warna-utama-gelap); }
   .kartu__belakang { padding: var(--s-5); border-top: 1px dashed var(--warna-garis); }
+  .kartu__belakang:focus { outline: none; }
+  .kartu__belakang:focus-visible { outline: var(--fokus); outline-offset: -4px; }
+  .kartu__ulang { font-weight: 600; color: var(--warna-teks-lemah); margin-bottom: var(--s-3); }
   .kartu__bagian { margin-top: var(--s-4); }
   .kartu__bagian :global(p:last-child), .kartu__bagian ul { margin-bottom: 0; }
   h4 { font-size: 1rem; margin: 0 0 var(--s-2); }
   .kartu__tips { background: var(--warna-permukaan-2); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4); }
   .kartu__faskes { background: var(--warna-bahaya-lembut); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4); }
   .kartu__faskes h4 { color: var(--warna-bahaya); }
+
+  .kartu__tombol {
+    display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4);
+    min-height: 48px; padding: 0 var(--s-5); border-radius: 999px; border: 2px solid var(--warna-utama);
+    background: var(--warna-utama); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .kartu__tombol:hover { background: var(--warna-utama-gelap); }
+  .kartu__depan .kartu__tombol { align-self: flex-start; }
+  .kartu__tombol--garis { background: transparent; color: var(--warna-utama); }
+  .kartu__tombol--garis:hover { background: var(--warna-utama-lembut); }
+  .kartu__petunjuk { margin: var(--s-2) 0 0; font-size: 0.85rem; color: var(--warna-teks-lemah); }
+
+  /* ── Hanya bila JavaScript aktif: satu sisi tampil, bisa dibalik ── */
+  :global(.js) .kartu__depan { cursor: pointer; min-height: 14rem; display: flex; flex-direction: column; justify-content: center; }
+  :global(.js) .kartu__belakang { border-top: 0; }
+  :global(.js) .kartu:not(.kartu--terbalik) .kartu__belakang { display: none; }
+  :global(.js) .kartu--terbalik .kartu__depan { display: none; }
+  .kartu--berputar .kartu__putar { transform: rotateY(90deg); }
 </style>

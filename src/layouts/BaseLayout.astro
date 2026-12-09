@@ -17,6 +17,7 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
 <html lang={situs.bahasa}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{judulLengkap}</title>
     <meta name="description" content={deskripsi} />

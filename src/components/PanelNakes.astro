@@ -1,0 +1,48 @@
+---
+// Lapisan tenaga kesehatan: diambil dari klaim yang SAMA dengan lapisan masyarakat.
+import type { Topik } from '../lib/skema';
+import { tautan } from '../lib/tautan';
+import LabelStatus from './LabelStatus.astro';
+import TeksBerujukan from './TeksBerujukan.astro';
+interface Props { id: string; t: Topik; nomor: Map<string, number> }
+const { id, t, nomor } = Astro.props;
+const tautanPasien = tautan(`/topik/${id}/?lapisan=masyarakat`);
+---
+<div class="nakes">
+  <p class="nakes__catatan">
+    Ringkasan ini berasal dari entri yang sama dengan versi masyarakat, sehingga pesan untuk pasien dan tenaga kesehatan selaras.
+    Kutipan lengkap dan nomor halaman ada di bagian <a href="#judul-rujukan">Rujukan</a>.
+  </p>
+  {t.klaim.map((k, i) => (
+    <section class="nakes__klaim" aria-labelledby={`nakes-${k.id}`}>
+      <div class="nakes__kepala">
+        <h3 id={`nakes-${k.id}`}><span class="teks-lemah">Klaim {i + 1}:</span> “{k.pernyataan}”</h3>
+        <LabelStatus status={k.status} />
+      </div>
+      <h4>Ringkasan klinis &amp; rujukan regulasi</h4>
+      <ul>{k.nakes.ringkasanKlinis.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+      <h4>Poin yang perlu disampaikan ke pasien</h4>
+      <ul class="nakes__pasien">{k.nakes.poinUntukPasien.map((p) => <TeksBerujukan p={p} nomor={nomor} tag="li" />)}</ul>
+      {k.nakes.catatanKomunikasi && (
+        <p class="nakes__komunikasi"><strong>Catatan komunikasi:</strong> {k.nakes.catatanKomunikasi}</p>
+      )}
+    </section>
+  ))}
+  <p class="nakes__bagikan">
+    Tautan versi masyarakat untuk dibagikan ke pasien: <a href={tautanPasien}>{tautanPasien}</a>
+  </p>
+</div>
+<style>
+  .nakes__catatan { font-size: var(--ukuran-kecil); background: var(--warna-info-lembut); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4); }
+  .nakes__klaim {
+    background: var(--warna-permukaan); border: 1px solid var(--warna-garis); border-radius: var(--radius);
+    padding: var(--s-5); margin-top: var(--s-4);
+  }
+  .nakes__kepala { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: flex-start; justify-content: space-between; }
+  h3 { font-size: 1.1rem; margin: 0; flex: 1 1 20rem; }
+  h4 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--warna-utama-gelap); margin: var(--s-4) 0 var(--s-2); }
+  ul { margin-bottom: 0; }
+  .nakes__pasien { background: var(--warna-utama-lembut); border-radius: var(--radius-kecil); padding: var(--s-3) var(--s-4) var(--s-3) 2.2em; }
+  .nakes__komunikasi { margin: var(--s-4) 0 0; font-size: var(--ukuran-kecil); border-left: 3px solid var(--warna-aksen); padding-left: var(--s-3); }
+  .nakes__bagikan { font-size: var(--ukuran-kecil); margin-top: var(--s-4); word-break: break-all; }
+</style>

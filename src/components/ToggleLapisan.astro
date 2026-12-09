@@ -1,0 +1,43 @@
+---
+// Tab "Masyarakat | Tenaga Kesehatan". Kedua panel sudah ada di HTML (berfungsi offline & tanpa JS:
+// tanpa JS kedua panel tampil berurutan dengan judulnya masing-masing).
+---
+<div class="lapisan" data-lapisan>
+  <div class="lapisan__tab hanya-js" role="tablist" aria-label="Pilih versi bacaan">
+    <button type="button" role="tab" id="tab-masyarakat" aria-controls="panel-masyarakat" aria-selected="true" data-tab="masyarakat">
+      Masyarakat
+    </button>
+    <button type="button" role="tab" id="tab-nakes" aria-controls="panel-nakes" aria-selected="false" tabindex="-1" data-tab="nakes">
+      Tenaga Kesehatan
+    </button>
+  </div>
+  <section id="panel-masyarakat" role="tabpanel" aria-labelledby="tab-masyarakat" data-panel="masyarakat">
+    <slot name="masyarakat" />
+  </section>
+  <section id="panel-nakes" role="tabpanel" aria-labelledby="tab-nakes" data-panel="nakes">
+    <h2 class="lapisan__judul-tanpa-js">Untuk tenaga kesehatan</h2>
+    <slot name="nakes" />
+  </section>
+</div>
+
+<script>
+  import { pasangLapisan } from '../scripts/lapisan';
+  pasangLapisan();
+</script>
+
+<style>
+  .lapisan__tab {
+    display: inline-flex; gap: var(--s-1); padding: var(--s-1); margin: var(--s-5) 0 var(--s-2);
+    background: var(--warna-permukaan-2); border: 1px solid var(--warna-garis); border-radius: 999px;
+  }
+  [role='tab'] {
+    min-height: 44px; padding: 0 var(--s-5); border: 0; border-radius: 999px; background: transparent;
+    font: inherit; font-weight: 600; font-size: 1rem; color: var(--warna-teks); cursor: pointer;
+  }
+  [role='tab'][aria-selected='true'] { background: var(--warna-utama); color: #fff; }
+  [role='tab']:not([aria-selected='true']):hover { background: var(--warna-permukaan); }
+  [role='tabpanel']:focus-visible { outline: var(--fokus); outline-offset: 4px; border-radius: var(--radius-kecil); }
+  :global(.js) .lapisan__judul-tanpa-js { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :global(.js) [role='tabpanel'][hidden] { display: none; }
+  html:not(.js) #panel-nakes { margin-top: var(--s-6); }
+</style>

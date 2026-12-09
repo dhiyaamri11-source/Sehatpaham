@@ -33,7 +33,7 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 - [x] Tahap 0 — Fondasi
 - [x] Tahap 1 — Skema konten, sumber, 3 entri draf-AI, CONTENT_GUIDE.md
 - [ ] Tahap 2 — Halaman inti
-- [ ] Tahap 3 — Kartu interaktif & toggle nakes
+- [x] Tahap 3 — Kartu interaktif & toggle nakes
 - [ ] Tahap 4 — Kuis, progres, lencana
 - [ ] Tahap 5 — Kartu cetak & modul guru
 - [ ] Tahap 6 — PWA offline

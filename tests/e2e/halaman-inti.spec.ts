@@ -66,14 +66,16 @@ test('setiap penanda rujukan menaut ke kutipan yang ada di halaman', async ({ pa
 
 test('klik penanda rujukan membawa ke kutipannya', async ({ page }) => {
   await page.goto('/topik/antibiotik/');
-  await page.locator('.sup-rujukan a').first().click();
-  await expect(page).toHaveURL(/#rujukan-1$/);
-  await expect(page.locator('#rujukan-1 blockquote')).toBeVisible();
+  const penanda = page.locator('.tanda-bahaya .sup-rujukan a').first();
+  const href = (await penanda.getAttribute('href'))!;
+  await penanda.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator(`${href} blockquote`)).toBeVisible();
 });
 
 test('status klaim tidak hanya disampaikan lewat warna (ada teks)', async ({ page }) => {
   await page.goto('/topik/antibiotik/');
-  const label = page.locator('.label-status');
+  const label = page.locator('#panel-masyarakat .label-status');
   await expect(label).toHaveCount(3);
   for (const t of await label.allInnerTexts()) expect(t.trim()).toMatch(/^(Mitos|Fakta|Sebagian benar)$/);
 });
