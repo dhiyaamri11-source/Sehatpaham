@@ -1,7 +1,181 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SegeraHadir from '../../components/SegeraHadir.astro';
+import { katalogProgres } from '../../lib/katalog';
+import { LENCANA, AMBANG_LULUS } from '../../config/lencana';
+import { tautan } from '../../lib/tautan';
+
+const katalog = await katalogProgres();
+const topik = Object.entries(katalog);
 ---
-<BaseLayout judul="Progres Belajar">
-  <SegeraHadir judul="Progres Belajar" tahap={4} keterangan="Progres, skor kuis, dan lencana yang tersimpan di perangkatmu." />
+<BaseLayout judul="Progres Belajar" deskripsi="Kartu yang sudah dibalik, skor kuis, dan lencana yang tersimpan di perangkatmu.">
+  <div class="wadah halaman-progres">
+    <h1>Progres belajarmu</h1>
+    <p class="teks-lemah">
+      Progres disimpan <strong>hanya di perangkat dan peramban ini</strong>, tanpa akun dan tanpa dikirim ke mana pun.
+      Menghapus data peramban juga akan menghapus progres.
+    </p>
+
+    <p class="pemberitahuan tanpa-js">Aktifkan JavaScript untuk melihat progres yang tersimpan.</p>
+    <p class="pemberitahuan hanya-js" data-tidak-tersimpan hidden>
+      Penyimpanan perangkat tidak tersedia (misalnya mode privat atau penyimpanan diblokir), jadi progres tidak bisa disimpan.
+      Kamu tetap bisa membaca kartu dan mengerjakan kuis.
+    </p>
+
+    <section aria-labelledby="judul-topik-progres">
+      <h2 id="judul-topik-progres">Topik</h2>
+      {topik.length === 0 ? (
+        <p>Belum ada topik yang terbit.</p>
+      ) : (
+        <ul class="daftar-progres">
+          {topik.map(([id, k]) => (
+            <li class="kartu-dasar baris-topik" data-baris-topik={id}>
+              <h3><a href={tautan(`/topik/${id}/`)}>{k.judul}</a></h3>
+              <p class="hanya-js status-topik" data-status-topik>Belum dimulai</p>
+              <dl class="hanya-js">
+                <div><dt>Kartu dibalik</dt><dd><span data-kartu-dibalik>0</span> dari {k.kartu.length}</dd></div>
+                <div><dt>Skor kuis terbaik</dt><dd data-skor-kuis>Belum dikerjakan</dd></div>
+                <div><dt>Percobaan kuis</dt><dd data-percobaan>0</dd></div>
+              </dl>
+              <p class="teks-kecil"><a href={tautan(`/topik/${id}/kuis/`)}>Kerjakan kuis</a></p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="teks-kecil teks-lemah">Topik dianggap selesai bila semua kartunya sudah dibalik dan kuisnya lulus (skor minimal {Math.round(AMBANG_LULUS * 100)}%).</p>
+    </section>
+
+    <section aria-labelledby="judul-lencana">
+      <h2 id="judul-lencana">Lencana</h2>
+      <ul class="daftar-lencana">
+        {LENCANA.map((l) => (
+          <li class="lencana" data-lencana={l.id}>
+            <span class="lencana__ikon" aria-hidden="true">{l.ikon}</span>
+            <div>
+              <h3 class="lencana__nama">{l.nama}</h3>
+              <p class="teks-kecil">{l.syarat}</p>
+              <p class="lencana__status hanya-js" data-status-lencana>Belum diperoleh</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="hapus hanya-js" aria-labelledby="judul-hapus">
+      <h2 id="judul-hapus">Mulai dari awal</h2>
+      <p class="teks-kecil">Menghapus semua progres dan lencana di perangkat ini. Tindakan ini tidak bisa dibatalkan.</p>
+      <button type="button" class="tombol tombol--garis" data-hapus>Hapus progres</button>
+      <div class="hapus__konfirmasi" data-konfirmasi hidden>
+        <p id="tanya-hapus"><strong>Yakin ingin menghapus semua progres?</strong></p>
+        <div class="hapus__aksi">
+          <button type="button" class="tombol tombol--bahaya" data-ya-hapus aria-describedby="tanya-hapus">Ya, hapus</button>
+          <button type="button" class="tombol tombol--garis" data-batal>Batal</button>
+        </div>
+      </div>
+      <p role="status" class="teks-kecil" data-info-hapus></p>
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  import { LENCANA } from '../../config/lencana';
+  import { hapus, tersedia } from '../../scripts/penyimpanan';
+  import { lulus, topikSelesai } from '../../scripts/progres';
+  import { bacaKatalog, KUNCI, muat } from '../../scripts/progres-klien';
+
+  const tanggal = (iso: string) => {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  };
+
+  function gambar() {
+    const katalog = bacaKatalog();
+    const p = muat();
+    for (const baris of document.querySelectorAll<HTMLElement>('[data-baris-topik]')) {
+      const id = baris.dataset.barisTopik!;
+      const k = katalog[id];
+      const t = p.topik[id];
+      if (!k) continue;
+      const dibalik = (t?.kartuDibalik ?? []).filter((x) => k.kartu.includes(x)).length;
+      baris.querySelector('[data-kartu-dibalik]')!.textContent = String(dibalik);
+      baris.querySelector('[data-skor-kuis]')!.textContent = t?.kuis
+        ? `${t.kuis.skorTerbaik} dari ${t.kuis.total}`
+        : 'Belum dikerjakan';
+      baris.querySelector('[data-percobaan]')!.textContent = String(t?.kuis?.percobaan ?? 0);
+      const selesai = topikSelesai(p, katalog, id);
+      const status = baris.querySelector<HTMLElement>('[data-status-topik]')!;
+      status.textContent = selesai ? '✓ Selesai' : dibalik > 0 || t?.kuis ? (lulus(t) ? 'Kuis lulus, masih ada kartu yang belum dibalik' : 'Sedang dipelajari') : 'Belum dimulai';
+      baris.classList.toggle('selesai', selesai);
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('[data-lencana]')) {
+      const id = el.dataset.lencana as (typeof LENCANA)[number]['id'];
+      const waktu = p.lencana[id];
+      el.classList.toggle('diperoleh', !!waktu);
+      el.querySelector('[data-status-lencana]')!.textContent = waktu ? `✓ Diperoleh ${tanggal(waktu)}` : 'Belum diperoleh';
+    }
+  }
+
+  const tidakTersimpan = document.querySelector<HTMLElement>('[data-tidak-tersimpan]')!;
+  tidakTersimpan.hidden = tersedia();
+
+  const tombolHapus = document.querySelector<HTMLButtonElement>('[data-hapus]')!;
+  const konfirmasi = document.querySelector<HTMLElement>('[data-konfirmasi]')!;
+  const info = document.querySelector<HTMLElement>('[data-info-hapus]')!;
+  tombolHapus.addEventListener('click', () => {
+    tombolHapus.hidden = true;
+    konfirmasi.hidden = false;
+    info.textContent = '';
+    konfirmasi.querySelector<HTMLButtonElement>('[data-batal]')!.focus();
+  });
+  const tutup = () => {
+    konfirmasi.hidden = true;
+    tombolHapus.hidden = false;
+    tombolHapus.focus();
+  };
+  konfirmasi.querySelector('[data-batal]')!.addEventListener('click', tutup);
+  konfirmasi.querySelector('[data-ya-hapus]')!.addEventListener('click', () => {
+    hapus(KUNCI);
+    gambar();
+    tutup();
+    info.textContent = 'Progres dan lencana sudah dihapus.';
+  });
+
+  gambar();
+  // Sinkron bila progres berubah di tab lain.
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || e.key.endsWith(KUNCI)) gambar();
+  });
+</script>
+
+<style>
+  .halaman-progres { padding-block: var(--s-5) var(--s-6); }
+  .pemberitahuan { background: var(--warna-info-lembut); border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
+  .pemberitahuan[hidden] { display: none; }
+  .daftar-progres, .daftar-lencana { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
+  @media (min-width: 40rem) {
+    .daftar-progres { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    .daftar-lencana { grid-template-columns: 1fr 1fr; }
+  }
+  .baris-topik h3 { margin: 0 0 var(--s-1); font-size: 1.15rem; }
+  .baris-topik.selesai { border-color: var(--warna-fakta); }
+  .status-topik { font-weight: 700; margin: 0 0 var(--s-2); }
+  .baris-topik.selesai .status-topik { color: var(--warna-fakta); }
+  dl { margin: 0 0 var(--s-2); display: grid; gap: var(--s-1); }
+  dl div { display: flex; justify-content: space-between; gap: var(--s-3); }
+  dt { color: var(--warna-teks-lemah); }
+  dd { margin: 0; font-weight: 600; text-align: right; }
+  .lencana {
+    display: flex; gap: var(--s-3); align-items: flex-start;
+    border: 2px dashed var(--warna-garis); border-radius: var(--radius); padding: var(--s-3) var(--s-4);
+  }
+  .lencana__ikon { font-size: 2rem; line-height: 1; filter: grayscale(1); opacity: 0.55; }
+  .lencana.diperoleh { border-style: solid; border-color: var(--warna-utama); background: var(--warna-utama-lembut); }
+  .lencana.diperoleh .lencana__ikon { filter: none; opacity: 1; }
+  .lencana__nama { margin: 0; font-size: 1.05rem; }
+  .lencana p { margin: var(--s-1) 0 0; }
+  .lencana__status { font-weight: 700; font-size: var(--ukuran-kecil); }
+  .lencana.diperoleh .lencana__status { color: var(--warna-utama-gelap); }
+  .hapus { margin-top: var(--s-6); border-top: 1px solid var(--warna-garis); padding-top: var(--s-4); }
+  .hapus__aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  [hidden] { display: none !important; }
+  :global(.tombol--bahaya) { background: var(--warna-bahaya); border-color: var(--warna-bahaya); color: #fff; }
+</style>

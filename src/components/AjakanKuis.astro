@@ -1,0 +1,36 @@
+---
+import { tautan } from '../lib/tautan';
+interface Props { id: string; totalKartu: number; totalSoal: number }
+const { id, totalKartu, totalSoal } = Astro.props;
+---
+<section class="ajakan-kuis kartu-dasar" aria-labelledby="judul-ajakan-kuis" data-progres-topik={id} data-total-kartu={totalKartu}>
+  <h2 id="judul-ajakan-kuis">Uji pemahamanmu</h2>
+  <p class="hanya-js" data-teks-progres>Kartu yang sudah dibalik: <strong data-jumlah-kartu>0</strong> dari {totalKartu}.</p>
+  <p>Kuis singkat {totalSoal} soal, lengkap dengan pembahasan.</p>
+  <a class="tombol" href={tautan(`/topik/${id}/kuis/`)}>Mulai kuis</a>
+</section>
+<script>
+  import { catatKartu } from '../scripts/progres';
+  import { muat, perbarui } from '../scripts/progres-klien';
+
+  const bagian = document.querySelector<HTMLElement>('[data-progres-topik]');
+  if (bagian) {
+    const topik = bagian.dataset.progresTopik!;
+    const angka = bagian.querySelector('[data-jumlah-kartu]');
+    const kartuAda = new Set([...document.querySelectorAll<HTMLElement>(`[data-kartu][data-topik="${topik}"]`)].map((k) => k.dataset.kartu!));
+    const tampil = (dibalik: string[]) => {
+      if (angka) angka.textContent = String(dibalik.filter((k) => kartuAda.has(k)).length);
+    };
+    tampil(muat().topik[topik]?.kartuDibalik ?? []);
+    document.addEventListener('kartu:dibalik', (e) => {
+      const d = (e as CustomEvent<{ topik: string; klaim: string; terbalik: boolean }>).detail;
+      if (!d.terbalik || d.topik !== topik) return;
+      const p = perbarui((x) => catatKartu(x, topik, d.klaim));
+      tampil(p.topik[topik]?.kartuDibalik ?? []);
+    });
+  }
+</script>
+<style>
+  .ajakan-kuis { margin-block: var(--s-6); }
+  .ajakan-kuis h2 { margin-top: 0; }
+</style>

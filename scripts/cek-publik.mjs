@@ -16,7 +16,7 @@ for (const f of readdirSync(topikDir).filter((x) => x.endsWith('.yaml'))) {
   if (status !== 'terbit' && ada) galat.push(`topik "${id}" berstatus ${status} tetapi ikut ter-build`);
   if (status === 'terbit' && !ada) galat.push(`topik "${id}" berstatus terbit tetapi tidak ter-build`);
   if (status !== 'terbit') {
-    const jejak = [`data-topik="${id}"`, `/topik/${id}/`, `data-kartu=`];
+    const jejak = [`data-topik="${id}"`, `/topik/${id}/`, `data-kartu=`, `"${id}":{`, `data-baris-topik="${id}"`];
     for (const html of semuaHtml(DIST)) {
       const s = readFileSync(html, 'utf8');
       for (const j of jejak) if (s.includes(j)) galat.push(`jejak topik "${id}" (${j}, status ${status}) muncul di ${html.slice(DIST.length)}`);

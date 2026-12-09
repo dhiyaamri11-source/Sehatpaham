@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BannerStatus from '../../../components/BannerStatus.astro';
+import TandaBahaya from '../../../components/TandaBahaya.astro';
+import DaftarRujukan from '../../../components/DaftarRujukan.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import { semuaTopik, sumberMap } from '../../../lib/konten';
+import { nomoriRujukan } from '../../../lib/rujukan';
+import { tautan } from '../../../lib/tautan';
+import { AMBANG_LULUS } from '../../../config/lencana';
+
+export async function getStaticPaths() {
+  const topik = await semuaTopik();
+  return topik.map((t) => ({ params: { id: t.id }, props: { entri: t } }));
+}
+
+const { entri } = Astro.props;
+const t = entri.data;
+const id = entri.id;
+const sumber = await sumberMap();
+// Halaman kuis hanya memuat rujukan untuk bagian tanda bahaya.
+const dasarTb = t.tandaBahaya.flatMap((b) => b.dasar);
+const { nomor, daftar } = nomoriRujukan(dasarTb, t.kutipan, sumber);
+const daftarTb = daftar.filter((d) => dasarTb.includes(d.kutipan.id));
+const huruf = (i: number) => String.fromCharCode(65 + i);
+const tautanKartu = (klaim: string) => tautan(`/topik/${id}/?lapisan=masyarakat#kartu-${klaim}`);
+---
+<BaseLayout judul={`Kuis: ${t.judul}`} deskripsi={`Kuis singkat tentang ${t.judul.toLowerCase()}, lengkap dengan pembahasan.`}>
+  <div class="wadah halaman-kuis">
+    <nav aria-label="Lokasi halaman" class="remah">
+      <a href={tautan('/topik/')}>Topik</a> <span aria-hidden="true">›</span>
+      <a href={tautan(`/topik/${id}/`)}>{t.judul}</a> <span aria-hidden="true">›</span>
+      <span aria-current="page">Kuis</span>
+    </nav>
+
+    <BannerStatus status={t.status} />
+
+    <h1>Kuis: {t.judul}</h1>
+    <p class="teks-lemah">
+      {t.kuis.length} soal. Pilih satu jawaban, lalu baca pembahasannya. Lulus bila skor minimal {Math.round(AMBANG_LULUS * 100)}%.
+      Kuis ini untuk belajar, bukan untuk menilai kondisi kesehatanmu.
+    </p>
+
+    <div class="kuis" data-kuis={id} data-total={t.kuis.length}>
+      <p class="kuis__posisi hanya-js" aria-live="polite" data-posisi></p>
+
+      {t.kuis.map((s, i) => (
+        <section class="soal kartu-dasar" data-soal={i} data-benar={s.jawabanBenar} aria-labelledby={`tanya-${s.id}`}>
+          <p class="soal__nomor">Soal {i + 1} dari {t.kuis.length}</p>
+          <h2 id={`tanya-${s.id}`} class="soal__tanya" tabindex="-1">{s.pertanyaan}</h2>
+
+          {/* Dengan JavaScript: pilihan berupa tombol. */}
+          <ul class="pilihan hanya-js" aria-label="Pilihan jawaban">
+            {s.pilihan.map((p, j) => (
+              <li>
+                <button type="button" class="pilihan__tombol" data-pilihan={j}>
+                  <span class="pilihan__huruf" aria-hidden="true">{huruf(j)}</span>
+                  <span class="pilihan__teks">{p}</span>
+                  <span class="pilihan__tanda" data-tanda></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* Tanpa JavaScript: daftar biasa + kunci jawaban yang bisa dibuka. */}
+          <ol class="pilihan-statis tanpa-js" type="A">
+            {s.pilihan.map((p) => <li>{p}</li>)}
+          </ol>
+
+          <div class="umpan" data-umpan hidden tabindex="-1">
+            <p class="umpan__hasil" data-hasil></p>
+            <p>{s.pembahasan}</p>
+            <p class="teks-kecil"><a href={tautanKartu(s.klaimTerkait)}>Baca kartu terkait beserta rujukannya</a></p>
+            <button type="button" class="tombol" data-lanjut>{i + 1 < t.kuis.length ? 'Soal berikutnya' : 'Lihat hasil'}</button>
+          </div>
+
+          <details class="tanpa-js kunci">
+            <summary>Lihat jawaban &amp; pembahasan</summary>
+            <p><strong>Jawaban: {huruf(s.jawabanBenar)}. {s.pilihan[s.jawabanBenar]}</strong></p>
+            <p>{s.pembahasan}</p>
+            <p class="teks-kecil"><a href={tautanKartu(s.klaimTerkait)}>Baca kartu terkait beserta rujukannya</a></p>
+          </details>
+        </section>
+      ))}
+
+      <section class="hasil kartu-dasar" data-hasil-akhir hidden tabindex="-1" aria-labelledby="judul-hasil">
+        <h2 id="judul-hasil">Hasil kuis</h2>
+        <p class="hasil__skor" data-skor></p>
+        <p data-pesan></p>
+        <p class="teks-kecil" data-simpan-info></p>
+        <div class="hasil__aksi">
+          <button type="button" class="tombol" data-ulangi>Ulangi kuis</button>
+          <a class="tombol tombol--garis" href={tautan(`/topik/${id}/`)}>Kembali ke topik</a>
+          <a class="tombol tombol--garis" href={tautan('/progres/')}>Lihat progres</a>
+        </div>
+      </section>
+    </div>
+
+    <p class="tanpa-js teks-kecil">Aktifkan JavaScript untuk mengerjakan kuis secara interaktif dan menyimpan skor.</p>
+
+    <Disclaimer varian="sisipan" />
+    <TandaBahaya butir={t.tandaBahaya} nomor={nomor} />
+    <DaftarRujukan daftar={daftarTb} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { pasangKuis } from '../../../scripts/kuis';
+  pasangKuis();
+</script>
+
+<style>
+  .halaman-kuis { padding-block: var(--s-5) var(--s-6); }
+  .remah { font-size: var(--ukuran-kecil); margin-bottom: var(--s-4); color: var(--warna-teks-lemah); }
+  .kuis { margin-block: var(--s-5); display: grid; gap: var(--s-5); }
+  .kuis__posisi { font-weight: 700; color: var(--warna-aksen); margin: 0; }
+  :global(.js) .kuis__posisi:empty { display: none; }
+  .soal__nomor { font-size: var(--ukuran-kecil); color: var(--warna-teks-lemah); margin: 0 0 var(--s-1); }
+  :global(.js) .soal__nomor { display: none; }
+  .soal__tanya { font-size: 1.25rem; margin-top: 0; }
+  .pilihan { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+  .pilihan__tombol {
+    width: 100%; min-height: 52px; display: flex; align-items: center; gap: var(--s-3); text-align: left;
+    font: inherit; color: var(--warna-teks); background: var(--warna-permukaan);
+    border: 2px solid var(--warna-garis); border-radius: var(--radius); padding: var(--s-2) var(--s-3); cursor: pointer;
+  }
+  .pilihan__tombol:hover:not([aria-disabled='true']) { border-color: var(--warna-utama); background: var(--warna-utama-lembut); }
+  .pilihan__tombol[aria-disabled='true'] { cursor: default; }
+  .pilihan__huruf {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--warna-permukaan-2); font-weight: 700;
+  }
+  .pilihan__teks { flex: 1; }
+  .pilihan__tanda { font-weight: 700; font-size: var(--ukuran-kecil); }
+  .pilihan__tombol.benar { border-color: var(--warna-fakta); background: var(--warna-fakta-lembut); }
+  .pilihan__tombol.benar .pilihan__tanda { color: var(--warna-fakta); }
+  .pilihan__tombol.salah { border-color: var(--warna-mitos); background: var(--warna-mitos-lembut); }
+  .pilihan__tombol.salah .pilihan__tanda { color: var(--warna-mitos); }
+  .umpan { margin-top: var(--s-4); border-top: 1px solid var(--warna-garis); padding-top: var(--s-4); }
+  .umpan__hasil { font-weight: 700; font-size: 1.1rem; }
+  .kunci { margin-top: var(--s-3); }
+  .kunci summary { cursor: pointer; font-weight: 700; color: var(--warna-utama); min-height: 44px; display: flex; align-items: center; }
+  .hasil__skor { font-size: 1.6rem; font-weight: 800; margin: 0; }
+  .hasil__aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
+  [hidden] { display: none !important; }
+</style>

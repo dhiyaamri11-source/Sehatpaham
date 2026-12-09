@@ -1,17 +1,18 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import BannerStatus from '../../components/BannerStatus.astro';
-import KartuMitosFakta from '../../components/KartuMitosFakta.astro';
-import TandaBahaya from '../../components/TandaBahaya.astro';
-import DaftarRujukan from '../../components/DaftarRujukan.astro';
-import InfoPeninjau from '../../components/InfoPeninjau.astro';
-import Disclaimer from '../../components/Disclaimer.astro';
-import ToggleLapisan from '../../components/ToggleLapisan.astro';
-import PanelNakes from '../../components/PanelNakes.astro';
-import { semuaTopik, sumberMap } from '../../lib/konten';
-import { nomoriRujukan, urutanDasarTopik } from '../../lib/rujukan';
-import { KATEGORI } from '../../lib/skema';
-import { tautan } from '../../lib/tautan';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BannerStatus from '../../../components/BannerStatus.astro';
+import KartuMitosFakta from '../../../components/KartuMitosFakta.astro';
+import TandaBahaya from '../../../components/TandaBahaya.astro';
+import DaftarRujukan from '../../../components/DaftarRujukan.astro';
+import InfoPeninjau from '../../../components/InfoPeninjau.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import ToggleLapisan from '../../../components/ToggleLapisan.astro';
+import PanelNakes from '../../../components/PanelNakes.astro';
+import AjakanKuis from '../../../components/AjakanKuis.astro';
+import { semuaTopik, sumberMap } from '../../../lib/konten';
+import { nomoriRujukan, urutanDasarTopik } from '../../../lib/rujukan';
+import { KATEGORI } from '../../../lib/skema';
+import { tautan } from '../../../lib/tautan';
 
 export async function getStaticPaths() {
   const topik = await semuaTopik();
@@ -50,6 +51,8 @@ const namaDok = (id: string) => sumber.get(id)?.judul ?? id;
       </div>
       <PanelNakes slot="nakes" id={entri.id} t={t} nomor={nomor} />
     </ToggleLapisan>
+
+    <AjakanKuis id={entri.id} totalKartu={t.klaim.length} totalSoal={t.kuis.length} />
 
     <TandaBahaya butir={t.tandaBahaya} nomor={nomor} />
 

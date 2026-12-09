@@ -1,0 +1,5 @@
+---
+import { jsonAman, katalogProgres } from '../lib/katalog';
+const katalog = await katalogProgres();
+---
+<script type="application/json" id="katalog-progres" set:html={jsonAman(katalog)} />

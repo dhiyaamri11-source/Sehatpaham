@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Notifikasi from '../components/Notifikasi.astro';
+import KatalogProgres from '../components/KatalogProgres.astro';
 import { situs } from '../config/situs';
 import { tautan } from '../lib/tautan';
 import { MODE_PRATINJAU } from '../lib/konten';
@@ -44,6 +46,8 @@ const judulLengkap = judul ? `${judul} — ${situs.nama}` : `${situs.nama} — $
       <slot />
     </main>
     <Footer />
+    <Notifikasi />
+    <KatalogProgres />
   </body>
 </html>
 
