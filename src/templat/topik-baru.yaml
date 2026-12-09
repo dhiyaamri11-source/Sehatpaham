@@ -1,0 +1,57 @@
+# Templat topik baru. Salin ke src/content/topik/<id-topik>.yaml lalu isi.
+# Panduan lengkap: CONTENT_GUIDE.md. Hapus komentar bila sudah tidak diperlukan.
+judul: "[ISI] Judul topik"
+ringkasan: "[ISI] Satu kalimat untuk daftar topik (maks. 200 karakter)"
+kategori: anak            # anak | imunisasi | obat
+urutan: 100
+
+status: draf-AI           # draf-AI → diverifikasi → terbit
+disusun:
+  oleh: "[ISI] Nama penyusun"
+  tanggal: 2026-01-01
+# peninjauan:             # wajib mulai status "diverifikasi"
+#   ditinjauOleh:
+#     - nama: "[ISI]"
+#       kredensial: "[ISI]"
+#   tanggalTinjau: 2026-01-01
+#   tinjauUlangBulan: 12
+
+kutipan:
+  - id: kutipan-1
+    dokumen: id-dokumen-di-sumber-yaml
+    halaman: "[ISI] nomor halaman tercetak"
+    halamanPdf: 1
+    bagian: "[ISI] Pasal / bab / judul bagian"
+    kutipan: "[ISI] Salin persis 1–2 kalimat dari dokumen."
+
+konflik: []
+
+klaim:
+  - id: klaim-1
+    pernyataan: "[ISI] Klaim yang beredar"
+    status: mitos           # mitos | fakta | sebagian-benar
+    ringkasKartu: "[ISI] Ringkasan untuk sisi belakang kartu cetak (maks. 220 karakter)"
+    masyarakat:
+      penjelasan:
+        - teks: "[ISI] Penjelasan dalam bahasa awam"
+          dasar: [kutipan-1]
+      tips: []
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "[ISI] Ringkasan klinis"
+          dasar: [kutipan-1]
+      poinUntukPasien:
+        - teks: "[ISI] Poin yang disampaikan ke pasien"
+          dasar: [kutipan-1]
+
+tandaBahaya:
+  - teks: "[ISI] Tanda bahaya"
+    dasar: [kutipan-1]
+
+kuis:
+  - { id: q1, pertanyaan: "[ISI]", pilihan: ["[ISI] A", "[ISI] B"], jawabanBenar: 0, pembahasan: "[ISI]", klaimTerkait: klaim-1 }
+  - { id: q2, pertanyaan: "[ISI]", pilihan: ["[ISI] A", "[ISI] B"], jawabanBenar: 0, pembahasan: "[ISI]", klaimTerkait: klaim-1 }
+  - { id: q3, pertanyaan: "[ISI]", pilihan: ["[ISI] A", "[ISI] B"], jawabanBenar: 0, pembahasan: "[ISI]", klaimTerkait: klaim-1 }
+
+modulGuru: {}

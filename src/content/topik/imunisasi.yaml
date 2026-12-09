@@ -1,0 +1,317 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DRAF-AI — disusun asisten AI dari dokumen di folder sumber/. WAJIB ditinjau
+# tenaga kesehatan sebelum status dinaikkan. Lihat CONTENT_GUIDE.md.
+#
+# Catatan sumber: Permenkes 12/2017 (Penyelenggaraan Imunisasi) SENGAJA tidak dipakai
+# karena statusnya terdampak Permenkes 3/2026 Pasal 98–99 dan perlu tafsir hukum.
+# Lihat sumber/INDEKS.md.
+# ─────────────────────────────────────────────────────────────────────────────
+judul: Imunisasi
+ringkasan: Apakah imunisasi hanya untuk bayi, bisakah dilengkapi kalau terlambat, dan apakah setiap keluhan setelahnya pasti karena vaksin?
+kategori: imunisasi
+urutan: 20
+
+status: draf-AI
+disusun:
+  oleh: Asisten AI (Claude) — draf untuk ditinjau
+  tanggal: 2026-12-09
+
+kutipan:
+  - id: p3-definisi-imunisasi
+    dokumen: permenkes-3-2026
+    halaman: "3"
+    halamanPdf: 3
+    bagian: Pasal 1 angka 10
+    kutipan: Imunisasi adalah pemberian vaksin kepada seseorang untuk menimbulkan atau meningkatkan kekebalan secara aktif terhadap suatu penyakit.
+  - id: p3-definisi-kipi
+    dokumen: permenkes-3-2026
+    halaman: "3"
+    halamanPdf: 3
+    bagian: Pasal 1 angka 12
+    kutipan: Kejadian Ikutan Pasca Imunisasi yang selanjutnya disingkat KIPI adalah setiap kejadian medis yang terjadi setelah Imunisasi dan tidak selalu memiliki keterkaitan atau hubungan sebab akibat dengan Vaksin, dan dapat berupa gejala, tanda, abnormalitas hasil pemeriksaan penunjang, atau penyakit.
+  - id: p3-jadwal-menteri
+    dokumen: permenkes-3-2026
+    halaman: "6"
+    halamanPdf: 6
+    bagian: Pasal 10 ayat (1)
+    kutipan: Imunisasi program harus diberikan sesuai dengan jenis antigen dan jadwal pemberian yang ditetapkan oleh Menteri.
+  - id: p3-siklus-hidup
+    dokumen: permenkes-3-2026
+    halaman: "7"
+    halamanPdf: 7
+    bagian: Pasal 11 ayat (2)
+    kutipan: Imunisasi rutin sebagaimana dimaksud pada ayat (1) huruf a diberikan sesuai siklus hidup kepada bayi, anak usia di bawah 2 (dua) tahun, anak usia sekolah dasar, remaja, dewasa, dan lanjut usia.
+  - id: p3-kejar
+    dokumen: permenkes-3-2026
+    halaman: "7"
+    halamanPdf: 7
+    bagian: Pasal 11 ayat (3)
+    kutipan: Dalam hal seseorang belum mendapatkan Imunisasi rutin sebagaimana dimaksud pada ayat (2) secara lengkap, harus dilakukan Imunisasi kejar (catch-up immunization) untuk melengkapi status Imunisasinya.
+  - id: p3-tambahan-tidak-hapus-rutin
+    dokumen: permenkes-3-2026
+    halaman: "7"
+    halamanPdf: 7
+    bagian: Pasal 11 ayat (5)
+    kutipan: Pemberian Imunisasi tambahan sebagaimana dimaksud pada ayat (4) tidak menghapuskan kewajiban pemberian Imunisasi rutin.
+  - id: p3-tanpa-biaya
+    dokumen: permenkes-3-2026
+    halaman: "7"
+    halamanPdf: 7
+    bagian: Pasal 12 ayat (1)
+    kutipan: Setiap pelayanan Imunisasi rutin dan Imunisasi tambahan tidak dipungut biaya.
+  - id: p3-biaya-swasta
+    dokumen: permenkes-3-2026
+    halaman: "7"
+    halamanPdf: 7
+    bagian: Pasal 12 ayat (2)
+    kutipan: Dalam hal pelayanan Imunisasi rutin dan Imunisasi tambahan sebagaimana dimaksud pada ayat (1) dilaksanakan di Fasilitas Pelayanan Kesehatan milik swasta, dapat dikenakan biaya sesuai tarif yang berlaku kecuali untuk Vaksin dan logistik lainnya yang disediakan oleh pemerintah.
+  - id: p3-kipi-surveilans
+    dokumen: permenkes-3-2026
+    halaman: "8"
+    halamanPdf: 8
+    bagian: Pasal 18 ayat (1)
+    kutipan: Dalam hal penyelenggaraan Imunisasi program menimbulkan KIPI, Pemerintah Pusat dan Pemerintah Daerah melakukan surveilans, pengkajian, dan tata laksana KIPI sebagaimana dimaksud dalam Pasal 13 huruf e.
+  - id: kia-tabel-kejar
+    dokumen: buku-kia-2024
+    halaman: "125"
+    halamanPdf: 64
+    bagian: Pelayanan Imunisasi — keterangan tabel
+    kutipan: Usia Pemberian Imunisasi bayi dan baduta yang belum lengkap (Imunisasi Kejar)
+  - id: kia-bayi-tanda-bahaya
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Jika bayi mengalami tanda bahaya, segera periksa ke bidan/dokter/perawat.
+  - id: kia-bayi-demam
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Demam/panas tinggi.
+  - id: kia-bayi-kejang
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Kejang.
+  - id: kia-bayi-sesak
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Sesak napas.
+  - id: kia-bayi-tidak-menyusu
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Tidak mau menyusu.
+
+konflik: []
+
+klaim:
+  - id: hanya-untuk-bayi
+    pernyataan: Imunisasi hanya untuk bayi; anak sekolah, remaja, dan orang dewasa tidak perlu.
+    status: mitos
+    ringkasKartu: Permenkes 3/2026 mengatur imunisasi rutin sesuai siklus hidup — bayi, baduta, anak SD, remaja, dewasa, sampai lanjut usia.
+    masyarakat:
+      penjelasan:
+        - teks: Imunisasi adalah pemberian vaksin untuk menimbulkan atau meningkatkan kekebalan terhadap suatu penyakit.
+          dasar: [p3-definisi-imunisasi]
+        - teks: Menurut Permenkes Nomor 3 Tahun 2026, imunisasi rutin diberikan sesuai siklus hidup — kepada bayi, anak di bawah 2 tahun, anak usia sekolah dasar, remaja, dewasa, dan lanjut usia.
+          dasar: [p3-siklus-hidup]
+      tips:
+        - teks: Jenis dan jadwal imunisasi program ditetapkan oleh Menteri Kesehatan, jadi ikuti jadwal yang diberikan fasilitas kesehatan.
+          dasar: [p3-jadwal-menteri]
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 3/2026 Pasal 11 ayat (2): imunisasi rutin diberikan sesuai siklus hidup, dari bayi sampai lanjut usia."
+          dasar: [p3-siklus-hidup]
+        - teks: "Pasal 10 ayat (1): jenis antigen dan jadwal imunisasi program ditetapkan oleh Menteri."
+          dasar: [p3-jadwal-menteri]
+      poinUntukPasien:
+        - teks: Imunisasi tidak berhenti di masa bayi; ada imunisasi rutin untuk anak sekolah, remaja, dewasa, dan lanjut usia.
+          dasar: [p3-siklus-hidup]
+
+  - id: terlewat-tidak-bisa
+    pernyataan: Kalau jadwal imunisasi anak sudah terlewat, imunisasinya tidak bisa lagi dilengkapi.
+    status: mitos
+    ringkasKartu: Permenkes 3/2026 mewajibkan imunisasi kejar bagi yang belum lengkap. Buku KIA memuat tabel usia untuk melengkapi imunisasi yang tertinggal.
+    masyarakat:
+      penjelasan:
+        - teks: Permenkes Nomor 3 Tahun 2026 mengatur bahwa bila seseorang belum mendapat imunisasi rutin secara lengkap, harus dilakukan imunisasi kejar untuk melengkapinya.
+          dasar: [p3-kejar]
+        - teks: Buku KIA 2024 memuat tabel usia untuk melengkapi imunisasi bayi dan baduta yang belum lengkap (imunisasi kejar).
+          dasar: [kia-tabel-kejar]
+      tips:
+        - teks: Bawa Buku KIA saat ke posyandu atau fasilitas kesehatan; di dalamnya ada tabel pelayanan imunisasi, termasuk imunisasi kejar.
+          dasar: [kia-tabel-kejar]
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 3/2026 Pasal 11 ayat (3): imunisasi kejar (catch-up) wajib dilakukan untuk melengkapi status imunisasi rutin."
+          dasar: [p3-kejar]
+        - teks: "Pasal 11 ayat (5): imunisasi tambahan tidak menghapus kewajiban imunisasi rutin."
+          dasar: [p3-tambahan-tidak-hapus-rutin]
+        - teks: Rentang usia imunisasi kejar untuk bayi dan baduta tersedia pada tabel Pelayanan Imunisasi Buku KIA 2024.
+          dasar: [kia-tabel-kejar]
+      poinUntukPasien:
+        - teks: Imunisasi yang terlewat masih bisa dilengkapi melalui imunisasi kejar.
+          dasar: [p3-kejar]
+      catatanKomunikasi: Hindari menyalahkan keterlambatan. Fokuskan pada langkah berikutnya yang bisa dilakukan hari ini.
+
+  - id: keluhan-pasti-karena-vaksin
+    pernyataan: Setiap keluhan yang muncul setelah imunisasi pasti disebabkan oleh vaksinnya.
+    status: mitos
+    ringkasKartu: Menurut Permenkes 3/2026, kejadian medis setelah imunisasi (KIPI) tidak selalu berhubungan sebab akibat dengan vaksin. Keluhan dikaji melalui surveilans KIPI.
+    masyarakat:
+      penjelasan:
+        - teks: Kejadian medis yang muncul setelah imunisasi disebut KIPI. Menurut Permenkes Nomor 3 Tahun 2026, KIPI tidak selalu memiliki hubungan sebab akibat dengan vaksin.
+          dasar: [p3-definisi-kipi]
+        - teks: Karena itu, keluhan setelah imunisasi tetap ditangani dengan serius — pemerintah melakukan surveilans, pengkajian, dan tata laksana KIPI.
+          dasar: [p3-kipi-surveilans]
+      tips: []
+      kapanKeFaskes:
+        - teks: Pada bayi umur 0–28 hari, Buku KIA meminta segera periksa ke bidan, dokter, atau perawat bila ada tanda bahaya seperti demam/panas tinggi, kejang, sesak napas, atau tidak mau menyusu.
+          dasar: [kia-bayi-tanda-bahaya, kia-bayi-demam, kia-bayi-kejang, kia-bayi-sesak, kia-bayi-tidak-menyusu]
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 3/2026 Pasal 1 angka 12: KIPI adalah setiap kejadian medis setelah imunisasi yang tidak selalu memiliki hubungan sebab akibat dengan vaksin."
+          dasar: [p3-definisi-kipi]
+        - teks: "Pasal 18 ayat (1): untuk imunisasi program, surveilans, pengkajian, dan tata laksana KIPI dilakukan Pemerintah Pusat dan Daerah."
+          dasar: [p3-kipi-surveilans]
+      poinUntukPasien:
+        - teks: Keluhan setelah imunisasi belum tentu disebabkan vaksin, tetapi tetap dikaji dan ditangani.
+          dasar: [p3-definisi-kipi, p3-kipi-surveilans]
+      catatanKomunikasi: Dengarkan keluhan sampai selesai dan jangan langsung menepis. Mengakui keluhan tidak sama dengan menyimpulkan penyebabnya.
+
+  - id: imunisasi-rutin-berbayar
+    pernyataan: Imunisasi rutin selalu berbayar.
+    status: mitos
+    ringkasKartu: Permenkes 3/2026 — pelayanan imunisasi rutin dan tambahan tidak dipungut biaya. Di faskes swasta bisa ada tarif layanan, kecuali vaksin dan logistik dari pemerintah.
+    masyarakat:
+      penjelasan:
+        - teks: Menurut Permenkes Nomor 3 Tahun 2026, pelayanan imunisasi rutin dan imunisasi tambahan tidak dipungut biaya.
+          dasar: [p3-tanpa-biaya]
+        - teks: Jika dilakukan di fasilitas kesehatan swasta, bisa dikenakan biaya sesuai tarif yang berlaku, kecuali untuk vaksin dan logistik lain yang disediakan pemerintah.
+          dasar: [p3-biaya-swasta]
+      tips: []
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 3/2026 Pasal 12: imunisasi rutin dan tambahan tidak dipungut biaya; di faskes swasta dapat dikenakan tarif kecuali vaksin dan logistik dari pemerintah."
+          dasar: [p3-tanpa-biaya, p3-biaya-swasta]
+      poinUntukPasien:
+        - teks: Imunisasi rutin di layanan pemerintah tidak dipungut biaya; di layanan swasta mungkin ada biaya layanan, tetapi vaksin dari pemerintah tidak ditagihkan.
+          dasar: [p3-tanpa-biaya, p3-biaya-swasta]
+
+tandaBahaya:
+  - teks: "Bayi umur 0–28 hari: demam/panas tinggi."
+    dasar: [kia-bayi-tanda-bahaya, kia-bayi-demam]
+  - teks: "Bayi umur 0–28 hari: kejang."
+    dasar: [kia-bayi-tanda-bahaya, kia-bayi-kejang]
+  - teks: "Bayi umur 0–28 hari: sesak napas."
+    dasar: [kia-bayi-tanda-bahaya, kia-bayi-sesak]
+  - teks: "Bayi umur 0–28 hari: tidak mau menyusu."
+    dasar: [kia-bayi-tanda-bahaya, kia-bayi-tidak-menyusu]
+  - teks: "Tanda bahaya khusus setelah imunisasi pada anak yang lebih besar atau orang dewasa: [TIDAK DITEMUKAN — PERLU CEK MANUAL]"
+    dasar: [p3-definisi-kipi]
+
+kuis:
+  - id: q1
+    pertanyaan: Menurut Permenkes 3/2026, kepada siapa saja imunisasi rutin diberikan?
+    pilihan:
+      - Hanya bayi
+      - Bayi dan anak balita saja
+      - Sesuai siklus hidup, dari bayi sampai lanjut usia
+    jawabanBenar: 2
+    pembahasan: Imunisasi rutin diberikan sesuai siklus hidup kepada bayi, anak di bawah 2 tahun, anak usia SD, remaja, dewasa, dan lanjut usia.
+    klaimTerkait: hanya-untuk-bayi
+  - id: q2
+    pertanyaan: Apa nama imunisasi untuk melengkapi status imunisasi rutin yang belum lengkap?
+    pilihan:
+      - Imunisasi kejar
+      - Imunisasi ulang total
+      - Imunisasi cadangan
+    jawabanBenar: 0
+    pembahasan: Permenkes 3/2026 menyebutnya imunisasi kejar (catch-up immunization).
+    klaimTerkait: terlewat-tidak-bisa
+  - id: q3
+    pertanyaan: Apa arti KIPI menurut Permenkes 3/2026?
+    pilihan:
+      - Kejadian medis setelah imunisasi yang pasti disebabkan vaksin
+      - Kejadian medis setelah imunisasi yang tidak selalu berhubungan sebab akibat dengan vaksin
+      - Jadwal imunisasi ulangan
+    jawabanBenar: 1
+    pembahasan: KIPI adalah setiap kejadian medis setelah imunisasi yang tidak selalu memiliki hubungan sebab akibat dengan vaksin.
+    klaimTerkait: keluhan-pasti-karena-vaksin
+  - id: q4
+    pertanyaan: Apakah pelayanan imunisasi rutin dipungut biaya menurut Permenkes 3/2026?
+    pilihan:
+      - Tidak dipungut biaya
+      - Selalu bayar penuh
+      - Hanya gratis untuk bayi
+    jawabanBenar: 0
+    pembahasan: Pelayanan imunisasi rutin dan tambahan tidak dipungut biaya; di faskes swasta bisa ada tarif layanan kecuali vaksin dan logistik dari pemerintah.
+    klaimTerkait: imunisasi-rutin-berbayar
+
+modulGuru:
+  sd:
+    durasiMenit: 15
+    tujuanBelajar:
+      - Siswa dapat menjelaskan dengan kata-kata sendiri bahwa imunisasi membantu tubuh membentuk kekebalan.
+      - Siswa tahu bahwa imunisasi juga ada untuk anak usia sekolah, bukan hanya bayi.
+    bahan:
+      - Kartu cetak topik "Imunisasi"
+    aktivitas:
+      - menit: 3
+        langkah: Tanya kelas, "Siapa yang pernah diimunisasi di sekolah?" Ajak siswa berbagi pengalaman tanpa menakut-nakuti.
+      - menit: 8
+        langkah: Permainan kartu dalam kelompok — tebak mitos atau fakta, lalu balik kartu.
+      - menit: 4
+        langkah: Simpulkan bersama dua hal — imunisasi membentuk kekebalan, dan ada imunisasi untuk anak sekolah.
+    pertanyaanDiskusi:
+      - Mengapa anak sekolah juga mendapat imunisasi?
+      - Kepada siapa kita bertanya kalau merasa takut sebelum imunisasi?
+  smp:
+    durasiMenit: 25
+    tujuanBelajar:
+      - Siswa dapat membedakan "kejadian setelah imunisasi" dengan "kejadian yang disebabkan imunisasi".
+      - Siswa memahami bahwa imunisasi yang terlewat bisa dilengkapi melalui imunisasi kejar.
+    bahan:
+      - Kartu cetak topik "Imunisasi"
+      - Contoh kalimat klaim di media sosial (disiapkan guru)
+    aktivitas:
+      - menit: 5
+        langkah: "Pemantik: tulis di papan 'Setelah… berarti karena…?' dan minta contoh sehari-hari (misalnya hujan setelah upacara — apakah upacara penyebab hujan?)."
+      - menit: 10
+        langkah: Kelompok membaca kartu KIPI dan imunisasi kejar, lalu menuliskan ulang penjelasan dengan bahasa mereka sendiri.
+      - menit: 7
+        langkah: Diskusi kelas — bagaimana menanggapi teman yang khawatir karena membaca kabar di media sosial.
+      - menit: 3
+        langkah: Refleksi tertulis satu kalimat.
+    pertanyaanDiskusi:
+      - Apa bedanya "terjadi setelah" dan "disebabkan oleh"?
+      - Mengapa keluhan setelah imunisasi tetap perlu dilaporkan dan dikaji?
+  sma:
+    durasiMenit: 30
+    tujuanBelajar:
+      - Siswa dapat membaca pasal regulasi dan merangkumnya untuk masyarakat awam.
+      - Siswa dapat menyusun pesan edukasi imunisasi yang netral dan berbasis sumber.
+    bahan:
+      - Kartu cetak topik "Imunisasi"
+      - Kutipan Pasal 1, 11, dan 12 Permenkes Nomor 3 Tahun 2026 (dari halaman nakes)
+    aktivitas:
+      - menit: 8
+        langkah: Kelompok membaca kutipan pasal dan menandai kata kunci (siklus hidup, imunisasi kejar, KIPI, tidak dipungut biaya).
+      - menit: 10
+        langkah: Setiap kelompok membuat ringkasan satu pasal dalam maksimal 3 kalimat untuk orang tua.
+      - menit: 8
+        langkah: Tukar ringkasan antarkelompok; periksa apakah ringkasan sesuai bunyi pasal dan tidak menambah klaim baru.
+      - menit: 4
+        langkah: Penutup — diskusi tentang pentingnya menyebut sumber saat membagikan informasi.
+    pertanyaanDiskusi:
+      - Mengapa ringkasan tidak boleh menambahkan klaim yang tidak ada di sumber?
+      - Bagaimana cara menyampaikan informasi imunisasi tanpa menyudutkan orang yang ragu?

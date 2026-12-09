@@ -1,0 +1,77 @@
+# Daftar dokumen sumber. Cermin dari sumber/INDEKS.md (berkas PDF/HTML ada di folder sumber/).
+# Hanya dokumen resmi yang berlaku di Indonesia. Lihat CONTENT_GUIDE.md §2.
+# Nilai yang tidak dapat dipastikan dari dokumen: "[TIDAK DITEMUKAN — PERLU CEK MANUAL]".
+
+- id: permenkes-3-2026
+  jenis: permenkes
+  judul: Peraturan Menteri Kesehatan tentang Penanggulangan Penyakit
+  nomor: Nomor 3 Tahun 2026
+  tahun: 2026
+  instansi: Kementerian Kesehatan Republik Indonesia
+  url: https://jdih.kemkes.go.id/storage/documents/pdfs/2026permenkes003.pdf
+  tanggalUnduh: 2026-12-09
+  berkas: permenkes-3-2026.pdf
+  statusBerlaku: >-
+    Ditetapkan 27 Februari 2026; mulai berlaku pada tanggal diundangkan (Pasal 100).
+    Tanggal pengundangan & nomor Berita Negara: [TIDAK DITEMUKAN — PERLU CEK MANUAL]
+  catatan: >-
+    Salinan dari JDIH memuat kolom paraf dan isian tanggal pengundangan/nomor Berita Negara
+    yang kosong; pastikan versi final yang telah diundangkan.
+
+- id: permenkes-12-2017
+  jenis: permenkes
+  judul: Peraturan Menteri Kesehatan tentang Penyelenggaraan Imunisasi
+  nomor: Nomor 12 Tahun 2017
+  tahun: 2017
+  instansi: Kementerian Kesehatan Republik Indonesia
+  url: https://jdih.kemkes.go.id/storage/documents/pdfs/2017permenkes012.pdf
+  tanggalUnduh: 2026-12-09
+  berkas: permenkes-12-2017.pdf
+  statusBerlaku: >-
+    Sebagian dicabut/diubah oleh Permenkes 3/2026 (Pasal 98 dan Pasal 99 huruf r). Bagian
+    mana yang masih berlaku: [TIDAK DITEMUKAN — PERLU CEK MANUAL]
+  catatan: >-
+    Pasal 99 huruf r Permenkes 3/2026 menyebut "Pasal 11 ayat (4), dan Pasal 36 beserta
+    Lampiran" tanpa kata "kecuali", berbeda dengan butir lain. Perlu tafsir hukum. Karena itu
+    dokumen ini TIDAK dipakai sebagai dasar klaim.
+
+- id: permenkes-28-2021
+  jenis: permenkes
+  judul: Peraturan Menteri Kesehatan tentang Pedoman Penggunaan Antibiotik
+  nomor: Nomor 28 Tahun 2021
+  tahun: 2021
+  instansi: Kementerian Kesehatan Republik Indonesia
+  url: https://jdih.kemkes.go.id/storage/documents/pdfs/2021permenkes028.pdf
+  tanggalUnduh: 2026-12-09
+  berkas: permenkes-28-2021.pdf
+  statusBerlaku: >-
+    Ditetapkan 24 September 2021, diundangkan 4 Oktober 2021 (Berita Negara Republik
+    Indonesia Tahun 2021 Nomor 1116). Status berlaku per Desember 2026: [TIDAK DITEMUKAN — PERLU CEK MANUAL]
+
+- id: buku-kia-2024
+  jenis: buku-kia
+  judul: Buku Kesehatan Ibu dan Anak (KIA)
+  nomor: ISBN 978-623-301-149-5 (bukan dokumen regulasi)
+  tahun: 2024
+  instansi: Kementerian Kesehatan Republik Indonesia
+  url: https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_KIA_2024.pdf
+  tanggalUnduh: 2026-12-09
+  berkas: buku-kia-2024.pdf
+  statusBerlaku: Cetakan Tahun 2024. Apakah ada edisi lebih baru per Desember 2026 — [TIDAK DITEMUKAN — PERLU CEK MANUAL]
+  catatan: >-
+    Berkas PDF berisi bentang dua halaman per lembar; "halamanPdf" = urutan lembar PDF,
+    "halaman" = nomor tercetak.
+
+- id: idai-demam-anak-2014
+  jenis: publikasi-organisasi-profesi
+  judul: Penanganan Demam pada Anak (artikel edukasi, rubrik Keluhan Anak)
+  nomor: Tidak bernomor (artikel situs web)
+  tahun: 2014
+  instansi: Ikatan Dokter Anak Indonesia (IDAI)
+  url: https://www.idai.or.id/artikel/klinik/keluhan-anak/penanganan-demam-pada-anak
+  tanggalUnduh: 2026-12-09
+  berkas: idai-penanganan-demam-pada-anak.html
+  statusBerlaku: Dipublikasikan 15.04.2014. Nama penulis — [TIDAK DITEMUKAN — PERLU CEK MANUAL]
+  catatan: >-
+    Bukan pedoman/konsensus formal; hierarki paling rendah. Dipakai karena belum ditemukan
+    PNPK atau pedoman IDAI khusus demam umum pada anak yang dapat diunduh dari domain resmi.

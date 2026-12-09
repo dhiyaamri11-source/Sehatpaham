@@ -1,7 +1,30 @@
 ---
+// Tahap 1: daftar sederhana untuk memastikan konten tervalidasi & tersaring saat build.
+// Tampilan lengkap (kartu, filter kategori) dibangun pada Tahap 2.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SegeraHadir from '../../components/SegeraHadir.astro';
+import { semuaTopik, MODE_PRATINJAU } from '../../lib/konten';
+import { KATEGORI } from '../../lib/skema';
+
+const topik = await semuaTopik();
 ---
 <BaseLayout judul="Topik">
-  <SegeraHadir judul="Topik" tahap={2} keterangan="Daftar topik dan kartu mitos vs fakta." />
+  <section class="wadah" style="padding-block: var(--s-6)">
+    <h1>Topik</h1>
+    {MODE_PRATINJAU && (
+      <p class="teks-kecil teks-lemah">Mode pratinjau: menampilkan semua status, termasuk draf.</p>
+    )}
+    {topik.length === 0 ? (
+      <div class="kartu-dasar">
+        <p>Belum ada topik yang terbit. Konten sedang disusun dan diverifikasi oleh tenaga kesehatan.</p>
+      </div>
+    ) : (
+      <ul>
+        {topik.map((t) => (
+          <li data-topik={t.id}>
+            <strong>{t.data.judul}</strong> — {KATEGORI[t.data.kategori]} · status: {t.data.status} · {t.data.klaim.length} kartu
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
 </BaseLayout>

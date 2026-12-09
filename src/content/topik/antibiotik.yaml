@@ -1,0 +1,247 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DRAF-AI — disusun asisten AI dari dokumen di folder sumber/. WAJIB ditinjau
+# tenaga kesehatan sebelum status dinaikkan. Lihat CONTENT_GUIDE.md.
+# ─────────────────────────────────────────────────────────────────────────────
+judul: Antibiotik
+ringkasan: Apakah antibiotik ampuh untuk semua infeksi, bolehkah dibeli tanpa resep, dan benarkah bakteri bisa kebal?
+kategori: obat
+urutan: 30
+
+status: draf-AI
+disusun:
+  oleh: Asisten AI (Claude) — draf untuk ditinjau
+  tanggal: 2026-12-09
+
+kutipan:
+  - id: p28-resep
+    dokumen: permenkes-28-2021
+    halaman: "3"
+    halamanPdf: 3
+    bagian: Pasal 3
+    kutipan: Penggunaan antibiotik harus berdasarkan resep dokter atau dokter gigi sesuai dengan ketentuan peraturan perundang-undangan.
+  - id: p28-antimikroba
+    dokumen: permenkes-28-2021
+    halaman: "6"
+    halamanPdf: 6
+    bagian: Lampiran, BAB I Pendahuluan — A. Latar Belakang
+    kutipan: Salah satu obat andalan untuk mengatasi masalah tersebut adalah antimikroba antara lain antibakteri/antibiotik, antijamur, antivirus, antiprotozoa.
+  - id: p28-untuk-bakteri
+    dokumen: permenkes-28-2021
+    halaman: "6"
+    halamanPdf: 6
+    bagian: Lampiran, BAB I Pendahuluan — A. Latar Belakang
+    kutipan: Antibiotik merupakan obat yang digunakan pada infeksi yang disebabkan oleh bakteri.
+  - id: p28-tidak-bijak
+    dokumen: permenkes-28-2021
+    halaman: "6"
+    halamanPdf: 6
+    bagian: Lampiran, BAB I Pendahuluan — A. Latar Belakang
+    kutipan: Antibiotik yang tidak digunakan secara bijak dapat memicu timbulnya masalah resistensi.
+  - id: p28-seleksi
+    dokumen: permenkes-28-2021
+    halaman: "14"
+    halamanPdf: 14
+    bagian: Lampiran, BAB II — D. Multidrug Resistant Organisms (MDRO)
+    kutipan: Antibiotik memicu proses seleksi karena antibiotik akan membunuh bakteri yang sensitif dan meninggalkan bakteri resisten tetap hidup.
+  - id: p28-menyebar
+    dokumen: permenkes-28-2021
+    halaman: "15"
+    halamanPdf: 15
+    bagian: Lampiran, BAB II — D. Multidrug Resistant Organisms (MDRO)
+    kutipan: Selain itu, MDRO menyebar ke pasien lain, petugas kesehatan, keluarga, dan pengunjung pasien.
+  - id: p28-bijak
+    dokumen: permenkes-28-2021
+    halaman: "16"
+    halamanPdf: 16
+    bagian: Lampiran, BAB III — A. Penatagunaan Antibiotik (PGA)
+    kutipan: Penggunaan antibiotik secara bijak adalah penggunaan antibiotik secara rasional dengan mempertimbangkan dampak muncul dan menyebarnya bakteri resisten.
+  - id: p28-pga
+    dokumen: permenkes-28-2021
+    halaman: "16"
+    halamanPdf: 16
+    bagian: Lampiran, BAB III — A. Penatagunaan Antibiotik (PGA)
+    kutipan: Penerapan penggunaan antibiotik secara bijak dikenal sebagai penatagunaan antibiotik (antibiotics stewardship) yang bertujuan meningkatkan outcome pasien secara terkoordinasi melalui perbaikan kualitas penggunaan antibiotik yang meliputi penegakan diagnosis, pemilihan jenis antibiotik, dosis, interval, rute, dan lama pemberian yang tepat.
+  - id: p28-efek-samping
+    dokumen: permenkes-28-2021
+    halaman: "25"
+    halamanPdf: 25
+    bagian: Lampiran, BAB III — Waspada efek samping dan interaksi obat
+    kutipan: Efek samping dapat berupa reaksi alergi dan gangguan fungsi organ, misalnya gangguan fungsi ginjal dan gangguan pendengaran akibat aminoglikosida.
+  - id: p28-alergi-akut
+    dokumen: permenkes-28-2021
+    halaman: "28"
+    halamanPdf: 28
+    bagian: Lampiran, BAB III — pemberian antibiotik (tindakan tenaga kesehatan)
+    kutipan: Hentikan segera pemberian antibiotik bila muncul gejala reaksi alergi akut (gatal, bengkak kelopak mata) untuk mencegah reaksi anafilaksis berat (bronkospasme, syok anafilaktik).
+
+konflik: []
+
+klaim:
+  - id: untuk-semua-infeksi
+    pernyataan: Antibiotik ampuh untuk semua jenis infeksi kuman, termasuk yang disebabkan virus atau jamur.
+    status: mitos
+    ringkasKartu: Permenkes 28/2021 — antibiotik adalah obat untuk infeksi yang disebabkan bakteri. Infeksi virus dan jamur punya golongan obat sendiri.
+    masyarakat:
+      penjelasan:
+        - teks: Menurut Permenkes Nomor 28 Tahun 2021, antibiotik adalah obat untuk infeksi yang disebabkan oleh bakteri.
+          dasar: [p28-untuk-bakteri]
+        - teks: Obat untuk melawan kuman (antimikroba) ada beberapa golongan — antibakteri/antibiotik, antijamur, antivirus, dan antiprotozoa — masing-masing untuk jenis kuman yang berbeda.
+          dasar: [p28-antimikroba]
+      tips:
+        - teks: Jenis obat untuk infeksi ditentukan melalui penegakan diagnosis oleh tenaga medis, bukan ditebak sendiri.
+          dasar: [p28-pga]
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 28/2021 (Lampiran, Latar Belakang): antibiotik digunakan pada infeksi yang disebabkan bakteri; antimikroba lain mencakup antijamur, antivirus, dan antiprotozoa."
+          dasar: [p28-untuk-bakteri, p28-antimikroba]
+        - teks: "Penatagunaan antibiotik mencakup ketepatan diagnosis, jenis, dosis, interval, rute, dan lama pemberian."
+          dasar: [p28-pga]
+      poinUntukPasien:
+        - teks: Antibiotik hanya untuk infeksi bakteri, jadi tidak semua infeksi membutuhkan antibiotik.
+          dasar: [p28-untuk-bakteri]
+      catatanKomunikasi: Bila pasien meminta antibiotik, tanyakan dulu kekhawatiran di baliknya sebelum menjelaskan mengapa antibiotik tidak diresepkan.
+
+  - id: boleh-tanpa-resep
+    pernyataan: Antibiotik boleh dibeli dan diminum sendiri tanpa resep dokter.
+    status: mitos
+    ringkasKartu: Permenkes 28/2021 Pasal 3 — penggunaan antibiotik harus berdasarkan resep dokter atau dokter gigi.
+    masyarakat:
+      penjelasan:
+        - teks: Permenkes Nomor 28 Tahun 2021 Pasal 3 menyatakan bahwa penggunaan antibiotik harus berdasarkan resep dokter atau dokter gigi.
+          dasar: [p28-resep]
+        - teks: Antibiotik dapat menimbulkan efek samping, misalnya reaksi alergi atau gangguan fungsi organ.
+          dasar: [p28-efek-samping]
+      tips:
+        - teks: Gunakan antibiotik hanya sesuai resep. Jenis, dosis, cara, dan lama pemakaiannya ditentukan oleh tenaga medis.
+          dasar: [p28-resep, p28-pga]
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 28/2021 Pasal 3: penggunaan antibiotik harus berdasarkan resep dokter atau dokter gigi."
+          dasar: [p28-resep]
+        - teks: "Lampiran BAB III: waspadai efek samping (reaksi alergi, gangguan fungsi organ) dan interaksi obat."
+          dasar: [p28-efek-samping]
+      poinUntukPasien:
+        - teks: Antibiotik termasuk obat yang harus berdasarkan resep dokter atau dokter gigi.
+          dasar: [p28-resep]
+
+  - id: bakteri-bisa-kebal
+    pernyataan: Pemakaian antibiotik yang tidak bijak bisa membuat bakteri menjadi kebal (resisten).
+    status: fakta
+    ringkasKartu: Permenkes 28/2021 — antibiotik yang tidak digunakan secara bijak dapat memicu resistensi. Bakteri kebal dapat menyebar ke keluarga dan orang lain.
+    masyarakat:
+      penjelasan:
+        - teks: Menurut Permenkes Nomor 28 Tahun 2021, antibiotik yang tidak digunakan secara bijak dapat memicu masalah resistensi (bakteri menjadi kebal).
+          dasar: [p28-tidak-bijak]
+        - teks: Antibiotik membunuh bakteri yang peka dan meninggalkan bakteri yang kebal tetap hidup.
+          dasar: [p28-seleksi]
+        - teks: Bakteri yang kebal terhadap banyak antibiotik dapat menyebar ke pasien lain, petugas kesehatan, keluarga, dan pengunjung.
+          dasar: [p28-menyebar]
+      tips:
+        - teks: Gunakan antibiotik secara bijak — hanya dengan resep, sesuai jenis, dosis, dan lama pemberian yang ditentukan tenaga medis.
+          dasar: [p28-resep, p28-pga]
+      kapanKeFaskes: []
+    nakes:
+      ringkasanKlinis:
+        - teks: "Permenkes 28/2021: penggunaan antibiotik secara bijak mempertimbangkan dampak muncul dan menyebarnya bakteri resisten."
+          dasar: [p28-bijak]
+        - teks: "Mekanisme tekanan seleksi: bakteri sensitif terbunuh, bakteri resisten bertahan; MDRO dapat menyebar ke pasien lain, petugas, keluarga, dan pengunjung."
+          dasar: [p28-seleksi, p28-menyebar]
+      poinUntukPasien:
+        - teks: Memakai antibiotik secara tidak bijak dapat membuat bakteri kebal, dan bakteri kebal bisa menular ke keluarga.
+          dasar: [p28-tidak-bijak, p28-menyebar]
+
+tandaBahaya:
+  - teks: Gatal atau bengkak pada kelopak mata saat pemberian antibiotik dapat merupakan gejala reaksi alergi akut.
+    dasar: [p28-alergi-akut]
+  - teks: "Anjuran tindakan bagi masyarakat bila muncul gejala alergi setelah minum antibiotik di rumah: [TIDAK DITEMUKAN — PERLU CEK MANUAL] (Permenkes 28/2021 hanya mengatur tindakan tenaga kesehatan saat pemberian antibiotik)."
+    dasar: [p28-alergi-akut]
+
+kuis:
+  - id: q1
+    pertanyaan: Menurut Permenkes 28/2021, antibiotik digunakan untuk infeksi yang disebabkan oleh…
+    pilihan:
+      - Virus
+      - Bakteri
+      - Semua jenis kuman
+    jawabanBenar: 1
+    pembahasan: Antibiotik adalah obat untuk infeksi yang disebabkan oleh bakteri. Ada golongan obat lain untuk virus, jamur, dan protozoa.
+    klaimTerkait: untuk-semua-infeksi
+  - id: q2
+    pertanyaan: Berdasarkan apa penggunaan antibiotik harus dilakukan menurut Permenkes 28/2021 Pasal 3?
+    pilihan:
+      - Saran tetangga
+      - Sisa obat sebelumnya
+      - Resep dokter atau dokter gigi
+    jawabanBenar: 2
+    pembahasan: Pasal 3 menyatakan penggunaan antibiotik harus berdasarkan resep dokter atau dokter gigi.
+    klaimTerkait: boleh-tanpa-resep
+  - id: q3
+    pertanyaan: Apa yang dapat terjadi bila antibiotik tidak digunakan secara bijak?
+    pilihan:
+      - Bakteri menjadi kebal (resisten)
+      - Tubuh menjadi kebal terhadap semua penyakit
+      - Tidak ada dampak apa pun
+    jawabanBenar: 0
+    pembahasan: Permenkes 28/2021 menyebut penggunaan antibiotik yang tidak bijak dapat memicu masalah resistensi.
+    klaimTerkait: bakteri-bisa-kebal
+
+modulGuru:
+  sd:
+    durasiMenit: 20
+    tujuanBelajar:
+      - Siswa dapat menyebutkan bahwa antibiotik adalah obat yang harus dengan resep dokter.
+      - Siswa memahami bahwa tidak semua sakit membutuhkan antibiotik.
+    bahan:
+      - Kartu cetak topik "Antibiotik"
+    aktivitas:
+      - menit: 4
+        langkah: Tanya kelas, "Siapa yang boleh memutuskan kita minum obat apa?" Tampung jawaban.
+      - menit: 10
+        langkah: Permainan kartu dalam kelompok — tebak mitos atau fakta, lalu balik kartu.
+      - menit: 6
+        langkah: Simpulkan bersama dengan satu kalimat yang mudah diingat, misalnya "Antibiotik? Harus dengan resep dokter."
+    pertanyaanDiskusi:
+      - Mengapa kita tidak boleh memakai obat milik orang lain?
+      - Siapa yang bisa kita tanya kalau bingung tentang obat?
+  smp:
+    durasiMenit: 25
+    tujuanBelajar:
+      - Siswa dapat menjelaskan secara sederhana bagaimana bakteri bisa menjadi kebal terhadap antibiotik.
+      - Siswa dapat membedakan golongan obat untuk bakteri, virus, dan jamur.
+    bahan:
+      - Kartu cetak topik "Antibiotik"
+      - Kancing atau manik dua warna (simulasi bakteri peka dan kebal)
+    aktivitas:
+      - menit: 5
+        langkah: Simulasi — campur banyak kancing warna A (bakteri peka) dengan sedikit warna B (bakteri kebal). "Antibiotik" mengambil semua warna A. Apa yang tersisa?
+      - menit: 10
+        langkah: Kelompok membaca kartu "bakteri bisa kebal" dan menghubungkannya dengan hasil simulasi.
+      - menit: 7
+        langkah: Diskusi — mengapa bakteri kebal bisa berpindah ke anggota keluarga lain.
+      - menit: 3
+        langkah: Refleksi tertulis satu kalimat.
+    pertanyaanDiskusi:
+      - Apa yang terjadi pada bakteri yang kebal setelah bakteri yang peka mati?
+      - Mengapa resistensi antibiotik menjadi masalah bersama, bukan masalah satu orang saja?
+  sma:
+    durasiMenit: 30
+    tujuanBelajar:
+      - Siswa dapat membaca pasal regulasi tentang penggunaan antibiotik dan menjelaskan maknanya.
+      - Siswa dapat merancang kampanye singkat penggunaan antibiotik secara bijak yang berbasis sumber.
+    bahan:
+      - Kartu cetak topik "Antibiotik"
+      - Kutipan Pasal 3 dan Lampiran Permenkes Nomor 28 Tahun 2021 (dari halaman nakes)
+    aktivitas:
+      - menit: 8
+        langkah: Kelompok membaca kutipan dan menandai kata kunci (resep, bakteri, resistensi, penatagunaan).
+      - menit: 12
+        langkah: Kelompok merancang kampanye (poster atau skrip video 30 detik) yang setiap klaimnya punya rujukan.
+      - menit: 7
+        langkah: Presentasi singkat; kelompok lain memeriksa apakah ada klaim tanpa sumber.
+      - menit: 3
+        langkah: Penutup — bahas cara menyampaikan pesan tanpa menyalahkan masyarakat maupun tenaga kesehatan.
+    pertanyaanDiskusi:
+      - Mengapa aturan resep antibiotik diperlukan?
+      - Bagaimana pesan kampanye bisa tetap ramah tanpa mengurangi ketepatannya?

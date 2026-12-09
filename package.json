@@ -8,7 +8,10 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "verify": "npm run check && npm run test && npm run build"
+    "verify": "npm run check && npm run test && npm run build",
+    "cek-konten": "node scripts/cek-konten.mjs",
+    "build:pratinjau": "PRATINJAU=1 astro build",
+    "dev:pratinjau": "PRATINJAU=1 astro dev"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -18,7 +21,8 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
   "type": "module",
   "private": true,

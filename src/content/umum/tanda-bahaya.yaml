@@ -1,0 +1,130 @@
+# DRAF-AI — tanda bahaya umum & nomor darurat yang ditautkan dari setiap halaman.
+# Hanya memuat kelompok yang sumbernya sudah ditemukan. Lihat CONTENT_GUIDE.md §6.
+judul: "Tanda Bahaya: Segera ke Fasilitas Kesehatan"
+
+status: draf-AI
+disusun:
+  oleh: Asisten AI (Claude) — draf untuk ditinjau
+  tanggal: 2026-12-09
+
+kutipan:
+  - id: kia-bayi-pengantar
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Jika bayi mengalami tanda bahaya, segera periksa ke bidan/dokter/perawat.
+  - id: kia-bayi-demam
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Demam/panas tinggi.
+  - id: kia-bayi-kejang
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Kejang.
+  - id: kia-bayi-sesak
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Sesak napas.
+  - id: kia-bayi-lemah
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Lemah.
+  - id: kia-bayi-tidak-menyusu
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Tidak mau menyusu.
+  - id: kia-bayi-muntah
+    dokumen: buku-kia-2024
+    halaman: "41"
+    halamanPdf: 22
+    bagian: Tanda Bahaya Pada Bayi Umur 0 - 28 Hari
+    kutipan: Muntah-muntah
+  - id: kia-anak-demam-kejang
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Demam
+    kutipan: Demam disertai kejang.
+  - id: kia-anak-demam-2-hari
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Demam
+    kutipan: Setelah diberi penurun panas, demam tidak turun dalam 2 hari,
+  - id: kia-anak-diare-darah
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Diare/Mencret
+    kutipan: Ada darah dalam tinja.
+  - id: kia-anak-muntah
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Diare/Mencret
+    kutipan: Muntah terus menerus.
+  - id: kia-anak-sesak
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Batuk
+    kutipan: Anak sesak napas.
+  - id: kia-ambulans
+    dokumen: buku-kia-2024
+    halaman: bentang 154–155 (nomor halaman kanan tidak tercetak)
+    halamanPdf: 79
+    bagian: Nomor-Nomor Telepon Penting — kotak bertuliskan "119" dengan label "Ambulans" (pasangan angka–label dicek visual karena tata letak kotak)
+    kutipan: Ambulans
+
+konflik: []
+
+kelompok:
+  - judul: Bayi umur 0–28 hari
+    pengantar:
+      teks: Jika bayi mengalami tanda bahaya, segera periksa ke bidan, dokter, atau perawat.
+      dasar: [kia-bayi-pengantar]
+    butir:
+      - teks: Demam atau panas tinggi.
+        dasar: [kia-bayi-demam]
+      - teks: Kejang.
+        dasar: [kia-bayi-kejang]
+      - teks: Sesak napas.
+        dasar: [kia-bayi-sesak]
+      - teks: Lemah.
+        dasar: [kia-bayi-lemah]
+      - teks: Tidak mau menyusu.
+        dasar: [kia-bayi-tidak-menyusu]
+      - teks: Muntah-muntah.
+        dasar: [kia-bayi-muntah]
+  - judul: Anak yang sedang sakit
+    butir:
+      - teks: Demam disertai kejang.
+        dasar: [kia-anak-demam-kejang]
+      - teks: Setelah diberi obat penurun panas, demam tidak turun dalam 2 hari.
+        dasar: [kia-anak-demam-2-hari]
+      - teks: Diare dengan darah dalam tinja.
+        dasar: [kia-anak-diare-darah]
+      - teks: Muntah terus-menerus.
+        dasar: [kia-anak-muntah]
+      - teks: Anak sesak napas.
+        dasar: [kia-anak-sesak]
+  - judul: Remaja dan dewasa
+    butir:
+      - teks: "Daftar tanda bahaya umum untuk remaja dan dewasa: [TIDAK DITEMUKAN — PERLU CEK MANUAL]"
+        dasar: [kia-ambulans]
+
+nomorDarurat:
+  - nomor: "119"
+    layanan: Ambulans
+    dasar: [kia-ambulans]

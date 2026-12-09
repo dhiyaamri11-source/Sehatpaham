@@ -7,8 +7,11 @@ Platform belajar kesehatan berbasis dokumen resmi Indonesia. **Bukan alat diagno
 ```bash
 npm install
 npm run dev        # server pengembangan di http://localhost:4321
-npm run verify     # cek tipe + tes unit + build produksi
-npm run preview    # menyajikan hasil build dari dist/
+npm run dev:pratinjau   # seperti dev, tetapi menampilkan konten berstatus draf
+npm run verify          # cek tipe + tes unit + build publik
+npm run build:pratinjau # build yang menampilkan semua status (untuk peninjauan/demo)
+npm run cek-konten      # cocokkan setiap kutipan dengan halaman PDF (butuh poppler-utils)
+npm run preview         # menyajikan hasil build dari dist/
 ```
 
 Build untuk GitHub Pages (situs proyek):
@@ -19,7 +22,8 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 
 ## Struktur singkat
 
-- `src/content/topik/` — satu berkas YAML per topik (lihat `CONTENT_GUIDE.md`, dibuat di Tahap 1)
+- `src/content/topik/` — satu berkas YAML per topik (lihat `CONTENT_GUIDE.md`)
+- `src/content/sumber.yaml` — metadata dokumen sumber; `src/lib/skema.ts` & `src/lib/validasi.ts` — aturan konten
 - `sumber/` — PDF dokumen resmi + `INDEKS.md` (tidak ikut ke situs)
 - `src/config/situs.ts` — nama situs & teks antarmuka (bukan konten medis)
 - `src/styles/tokens.css` — warna, tipografi, spasi (kontras diuji otomatis)
@@ -27,7 +31,7 @@ SITE_URL=https://<user>.github.io BASE_PATH=/<nama-repo> npm run build
 ## Status tahap
 
 - [x] Tahap 0 — Fondasi
-- [ ] Tahap 1 — Skema konten, sumber, 3 entri draf-AI, CONTENT_GUIDE.md
+- [x] Tahap 1 — Skema konten, sumber, 3 entri draf-AI, CONTENT_GUIDE.md
 - [ ] Tahap 2 — Halaman inti
 - [ ] Tahap 3 — Kartu interaktif & toggle nakes
 - [ ] Tahap 4 — Kuis, progres, lencana

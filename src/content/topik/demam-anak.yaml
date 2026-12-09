@@ -1,0 +1,322 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DRAF-AI — disusun asisten AI dari dokumen di folder sumber/. WAJIB ditinjau
+# tenaga kesehatan sebelum status dinaikkan. Lihat CONTENT_GUIDE.md.
+# ─────────────────────────────────────────────────────────────────────────────
+judul: Demam pada Anak
+ringkasan: Menyelimuti tebal, kompres air es, dan obat penurun panas untuk mencegah kejang — mana yang mitos?
+kategori: anak
+urutan: 10
+
+status: draf-AI
+disusun:
+  oleh: Asisten AI (Claude) — draf untuk ditinjau
+  tanggal: 2026-12-09
+# peninjauan:            # diisi peninjau saat status dinaikkan ke "diverifikasi"
+#   ditinjauOleh:
+#     - nama: …
+#       kredensial: …
+#   tanggalTinjau: 2026-12-31
+#   tinjauUlangBulan: 12
+
+# ── Kutipan sumber (maks. 2 kalimat, disalin persis) ──────────────────────────
+kutipan:
+  - id: kia-selimut
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Jangan diselimuti atau diberi baju tebal.
+  - id: kia-kompres
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Kompres dengan air biasa atau air hangat.
+  - id: kia-dingin
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Jangan kompres dengan air dingin karena anak bisa menggigil.
+  - id: kia-minum
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Beri minum lebih sering dan lebih banyak.
+  - id: kia-asi
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Jika masih menyusu, berikan ASI lebih sering.
+  - id: kia-penurun-panas
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Informasi Umum — Perawatan Anak Sakit — Demam
+    kutipan: Jika demam tinggi, beri obat penurun panas sesuai dosis.
+  - id: kia-faskes-kejang
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Demam — "Segera ke fasilitas pelayanan kesehatan jika"
+    kutipan: Demam disertai kejang.
+  - id: kia-faskes-2-hari
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Demam — "Segera ke fasilitas pelayanan kesehatan jika"
+    kutipan: Setelah diberi penurun panas, demam tidak turun dalam 2 hari,
+  - id: kia-faskes-bintik
+    dokumen: buku-kia-2024
+    halaman: "88"
+    halamanPdf: 46
+    bagian: Perawatan Anak Sakit — Demam — "Segera ke fasilitas pelayanan kesehatan jika"
+    kutipan: Demam disertai bintik-bintik merah, pendarahan di hidung, dan atau buang air besar berwarna hitam.
+  - id: idai-reaksi-normal
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Paragraf pembuka
+    kutipan: Demam merupakan reaksi normal tubuh yang bermanfaat melawan kuman.
+  - id: idai-tujuan-nyaman
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Paragraf pembuka
+    kutipan: Walaupun banyak orangtua memberikan obat penurun panas, perlu ditekankan bahwa tujuan utama obat tersebut adalah membuat anak merasa nyaman, bukan mempertahankan suhu yang normal.
+  - id: idai-pantau
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Paragraf kedua
+    kutipan: Jika anak lebih sering tidur, malas minum dan buang air kecil semakin jarang, segera bawa anak ke dokter.
+  - id: idai-berat-badan
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Paragraf ketiga
+    kutipan: Pemberian obat penurun panas harus diberikan berdasarkan berat badan anak dan diperlukan sendok obat yang khusus, yang bisa didapatkan dari apotek saat membeli obat tersebut.
+  - id: idai-tidak-cegah-kejang
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Obat Penurun Panas (Antipiretik)
+    kutipan: Penggunaan obat penurun panas bertujuan untuk menurunkan suhu tubuh dan membuat anak merasa lebih nyaman, namun tidak efektif untuk mencegah kejang demam.
+  - id: idai-kompres-dingin
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Pengobatan Secara Fisik — Kompres dingin
+    kutipan: Kompres dingin tidak direkomendasikan untuk mengatasi demam karena dapat meningkatkan pusat pengatur suhu (set point) hipotalamus, mengakibatkan badan menggigil sehingga terjadi kenaikan suhu tubuh.
+  - id: idai-kombinasi
+    dokumen: idai-demam-anak-2014
+    halaman: halaman web
+    halamanPdf: null
+    bagian: Kesimpulan
+    kutipan: Penggunaan kombinasi antipiretik parasetamol dan ibuprofen secara bergantian tidak dianjurkan.
+
+# Tidak ditemukan pertentangan antara Buku KIA 2024 dan artikel IDAI 2014 untuk klaim di bawah.
+konflik: []
+
+# ── Klaim (kartu mitos/fakta) ────────────────────────────────────────────────
+klaim:
+  - id: selimut-tebal
+    pernyataan: Anak yang demam sebaiknya diselimuti tebal atau dipakaikan baju tebal supaya cepat berkeringat dan sembuh.
+    status: mitos
+    ringkasKartu: Buku KIA menganjurkan anak demam tidak diselimuti atau diberi baju tebal. Beri minum lebih sering dan kompres dengan air biasa atau air hangat.
+    masyarakat:
+      penjelasan:
+        - teks: Demam adalah reaksi normal tubuh yang bermanfaat untuk melawan kuman.
+          dasar: [idai-reaksi-normal]
+        - teks: Buku KIA justru menganjurkan agar anak yang demam tidak diselimuti atau diberi baju tebal.
+          dasar: [kia-selimut]
+      tips:
+        - teks: Beri minum lebih sering dan lebih banyak. Jika anak masih menyusu, berikan ASI lebih sering.
+          dasar: [kia-minum, kia-asi]
+        - teks: Kompres dengan air biasa atau air hangat.
+          dasar: [kia-kompres]
+      kapanKeFaskes:
+        - teks: Setelah diberi obat penurun panas, demam tidak turun dalam 2 hari.
+          dasar: [kia-faskes-2-hari]
+    nakes:
+      ringkasanKlinis:
+        - teks: "Buku KIA 2024 (Perawatan Anak Sakit — Demam): jangan menyelimuti atau memakaikan baju tebal; kompres air biasa atau air hangat; tingkatkan frekuensi minum dan ASI."
+          dasar: [kia-selimut, kia-kompres, kia-minum, kia-asi]
+      poinUntukPasien:
+        - teks: Anak demam tidak perlu diselimuti atau dipakaikan baju tebal.
+          dasar: [kia-selimut]
+        - teks: Yang membantu adalah minum lebih sering dan kompres air biasa atau air hangat.
+          dasar: [kia-minum, kia-kompres]
+      catatanKomunikasi: Akui dulu niat baik orang tua (ingin anak cepat berkeringat), lalu tunjukkan halaman Buku KIA yang mereka miliki sendiri.
+
+  - id: kompres-air-dingin
+    pernyataan: Kompres dengan air dingin atau air es adalah cara paling cepat menurunkan demam anak.
+    status: mitos
+    ringkasKartu: Kompres air dingin bisa membuat anak menggigil. Buku KIA menganjurkan kompres dengan air biasa atau air hangat.
+    masyarakat:
+      penjelasan:
+        - teks: Buku KIA menyebutkan jangan mengompres anak dengan air dingin karena anak bisa menggigil.
+          dasar: [kia-dingin]
+        - teks: Menurut IDAI, menggigil akibat kompres dingin justru dapat membuat suhu tubuh naik.
+          dasar: [idai-kompres-dingin]
+      tips:
+        - teks: Gunakan air biasa atau air hangat untuk mengompres.
+          dasar: [kia-kompres]
+      kapanKeFaskes:
+        - teks: Demam disertai bintik-bintik merah, pendarahan di hidung, dan/atau buang air besar berwarna hitam.
+          dasar: [kia-faskes-bintik]
+    nakes:
+      ringkasanKlinis:
+        - teks: "IDAI: kompres dingin tidak direkomendasikan karena dapat meningkatkan set point hipotalamus dan memicu menggigil sehingga suhu tubuh naik."
+          dasar: [idai-kompres-dingin]
+        - teks: Buku KIA 2024 memuat anjuran yang selaras (kompres air biasa/hangat, bukan air dingin).
+          dasar: [kia-dingin, kia-kompres]
+      poinUntukPasien:
+        - teks: Hindari kompres air dingin atau es karena anak bisa menggigil.
+          dasar: [kia-dingin]
+        - teks: Kompres dengan air biasa atau air hangat.
+          dasar: [kia-kompres]
+
+  - id: penurun-panas-cegah-kejang
+    pernyataan: Obat penurun panas bisa mencegah anak mengalami kejang demam.
+    status: mitos
+    ringkasKartu: Menurut IDAI, obat penurun panas membuat anak lebih nyaman tetapi tidak efektif mencegah kejang demam. Demam disertai kejang perlu segera ke faskes.
+    masyarakat:
+      penjelasan:
+        - teks: Menurut IDAI, obat penurun panas membantu menurunkan suhu dan membuat anak lebih nyaman, tetapi tidak efektif untuk mencegah kejang demam.
+          dasar: [idai-tidak-cegah-kejang]
+        - teks: Tujuan utama obat penurun panas adalah membuat anak nyaman, bukan menjaga suhu tetap normal.
+          dasar: [idai-tujuan-nyaman]
+      tips:
+        - teks: Obat penurun panas untuk anak diberikan sesuai dosis berdasarkan berat badan dan memakai sendok obat khusus dari apotek.
+          dasar: [kia-penurun-panas, idai-berat-badan]
+      kapanKeFaskes:
+        - teks: Demam disertai kejang — segera ke fasilitas pelayanan kesehatan.
+          dasar: [kia-faskes-kejang]
+    nakes:
+      ringkasanKlinis:
+        - teks: "IDAI: antipiretik menurunkan suhu dan meningkatkan kenyamanan, tetapi tidak efektif mencegah kejang demam."
+          dasar: [idai-tidak-cegah-kejang]
+        - teks: "IDAI: pemberian parasetamol dan ibuprofen secara bergantian tidak dianjurkan."
+          dasar: [idai-kombinasi]
+      poinUntukPasien:
+        - teks: Obat penurun panas tujuannya membuat anak nyaman; obat ini tidak mencegah kejang demam.
+          dasar: [idai-tujuan-nyaman, idai-tidak-cegah-kejang]
+        - teks: Bila anak demam disertai kejang, segera bawa ke fasilitas pelayanan kesehatan.
+          dasar: [kia-faskes-kejang]
+      catatanKomunikasi: Orang tua yang pernah melihat anaknya kejang wajar merasa cemas. Validasi rasa cemas itu sebelum menjelaskan bahwa obat penurun panas tidak mencegah kejang.
+
+# ── Tanda bahaya (tampil di halaman topik) ───────────────────────────────────
+tandaBahaya:
+  - teks: Demam disertai kejang.
+    dasar: [kia-faskes-kejang]
+  - teks: Setelah diberi obat penurun panas, demam tidak turun dalam 2 hari.
+    dasar: [kia-faskes-2-hari]
+  - teks: Demam disertai bintik-bintik merah, pendarahan di hidung, dan/atau buang air besar berwarna hitam.
+    dasar: [kia-faskes-bintik]
+  - teks: Anak lebih sering tidur, malas minum, dan buang air kecil semakin jarang.
+    dasar: [idai-pantau]
+
+# ── Kuis ─────────────────────────────────────────────────────────────────────
+kuis:
+  - id: q1
+    pertanyaan: Menurut Buku KIA, apa yang sebaiknya dilakukan terhadap pakaian anak yang demam?
+    pilihan:
+      - Diselimuti tebal agar berkeringat
+      - Tidak diselimuti atau diberi baju tebal
+      - Dipakaikan jaket sampai demam turun
+    jawabanBenar: 1
+    pembahasan: Buku KIA 2024 menganjurkan anak yang demam tidak diselimuti atau diberi baju tebal.
+    klaimTerkait: selimut-tebal
+  - id: q2
+    pertanyaan: Air apa yang dianjurkan Buku KIA untuk mengompres anak yang demam?
+    pilihan:
+      - Air es
+      - Air dingin dari kulkas
+      - Air biasa atau air hangat
+    jawabanBenar: 2
+    pembahasan: Buku KIA menganjurkan kompres dengan air biasa atau air hangat, dan tidak memakai air dingin karena anak bisa menggigil.
+    klaimTerkait: kompres-air-dingin
+  - id: q3
+    pertanyaan: Apa tujuan utama obat penurun panas pada anak menurut IDAI?
+    pilihan:
+      - Mencegah kejang demam
+      - Membuat anak merasa nyaman
+      - Membunuh kuman penyebab demam
+    jawabanBenar: 1
+    pembahasan: IDAI menjelaskan tujuan utama obat penurun panas adalah membuat anak nyaman; obat ini tidak efektif mencegah kejang demam.
+    klaimTerkait: penurun-panas-cegah-kejang
+  - id: q4
+    pertanyaan: Kapan anak demam perlu segera dibawa ke fasilitas pelayanan kesehatan?
+    pilihan:
+      - Saat demam disertai kejang
+      - Saat anak masih mau bermain dan minum
+      - Setiap kali suhu badan terasa hangat
+    jawabanBenar: 0
+    pembahasan: Buku KIA mencantumkan demam disertai kejang sebagai salah satu tanda untuk segera ke fasilitas pelayanan kesehatan.
+    klaimTerkait: penurun-panas-cegah-kejang
+
+# ── Modul guru (bahan ajar; fakta medisnya mengikuti klaim di atas) ──────────
+modulGuru:
+  sd:
+    durasiMenit: 20
+    tujuanBelajar:
+      - Siswa dapat menyebutkan dua cara merawat anggota keluarga yang demam sesuai Buku KIA.
+      - Siswa dapat menyebutkan satu tanda kapan harus segera ke puskesmas atau fasilitas kesehatan.
+    bahan:
+      - Kartu cetak topik "Demam pada Anak"
+      - Buku KIA milik keluarga (jika ada) untuk ditunjukkan
+    aktivitas:
+      - menit: 3
+        langkah: Tanya kelas, "Apa yang dilakukan di rumah kalau adik demam?" Tulis jawaban di papan tanpa menilai benar atau salah.
+      - menit: 10
+        langkah: Permainan kartu — bagi kelas menjadi kelompok; setiap kelompok membaca sisi depan kartu, menebak "mitos atau fakta", lalu membalik kartu untuk mengecek.
+      - menit: 5
+        langkah: Kembali ke jawaban di papan; bersama-sama tandai mana yang sesuai Buku KIA.
+      - menit: 2
+        langkah: Tutup dengan satu kalimat yang diulang bersama, misalnya "Demam disertai kejang? Segera ke fasilitas kesehatan."
+    pertanyaanDiskusi:
+      - Mengapa anak demam tidak perlu diselimuti tebal?
+      - Siapa yang bisa kita tanya kalau tidak yakin cara merawat anak demam?
+  smp:
+    durasiMenit: 25
+    tujuanBelajar:
+      - Siswa dapat membedakan informasi kesehatan yang bersumber resmi dan yang tidak.
+      - Siswa dapat menjelaskan alasan anjuran kompres air biasa atau hangat, bukan air dingin.
+    bahan:
+      - Kartu cetak topik "Demam pada Anak"
+      - Contoh tangkapan layar unggahan media sosial tentang demam (disiapkan guru, nama akun disamarkan)
+    aktivitas:
+      - menit: 5
+        langkah: Tampilkan contoh unggahan media sosial; siswa menuliskan "siapa sumbernya?" dan "apa buktinya?".
+      - menit: 10
+        langkah: Kelompok mencocokkan unggahan dengan kartu mitos/fakta dan mencatat dokumen rujukan yang tertulis di kartu.
+      - menit: 7
+        langkah: Presentasi singkat per kelompok — satu klaim, statusnya, dan sumber resminya.
+      - menit: 3
+        langkah: Refleksi — siswa menulis satu kebiasaan cek sumber yang akan dilakukan sebelum membagikan informasi kesehatan.
+    pertanyaanDiskusi:
+      - Bagaimana cara mengetahui sebuah informasi kesehatan berasal dari sumber resmi?
+      - Bagaimana menyampaikan koreksi kepada keluarga tanpa membuat mereka tersinggung?
+  sma:
+    durasiMenit: 30
+    tujuanBelajar:
+      - Siswa dapat membaca dan merangkum anjuran resmi dari Buku KIA tentang perawatan anak demam.
+      - Siswa dapat menyusun pesan edukasi singkat yang netral dan tidak menyalahkan.
+    bahan:
+      - Kartu cetak topik "Demam pada Anak"
+      - Salinan halaman "Perawatan Anak Sakit" dari Buku KIA 2024
+    aktivitas:
+      - menit: 5
+        langkah: Siswa membaca halaman Buku KIA dan menandai anjuran serta tanda untuk segera ke fasilitas kesehatan.
+      - menit: 10
+        langkah: Kelompok mencocokkan setiap kartu mitos/fakta dengan kalimat di Buku KIA atau sumber lain yang tertulis di kartu.
+      - menit: 10
+        langkah: Kelompok membuat satu poster/pesan singkat (maks. 3 kalimat) untuk orang tua, memakai bahasa yang netral dan tidak menyalahkan.
+      - menit: 5
+        langkah: Galeri singkat dan umpan balik antarkelompok — apakah pesannya akurat dan sesuai sumber?
+    pertanyaanDiskusi:
+      - Mengapa satu sumber resmi lebih kuat daripada banyak unggahan yang saling mengutip?
+      - Apa risikonya jika pesan kesehatan terdengar menyalahkan orang tua?
